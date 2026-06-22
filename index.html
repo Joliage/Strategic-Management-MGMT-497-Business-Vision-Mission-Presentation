@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Vision &amp; Mission — Chapter 2 &amp; Assignment 3 | MGMT 497</title>
+<style>
+/* ============================================================
+   DESIGN SYSTEM — "Strategy Field Guide"  |  Theme: YAM #CC5801
+   ============================================================ */
+:root{
+  --yam:#CC5801;          /* hero */
+  --yam-bright:#F2792A;   /* hover / live accent */
+  --yam-deep:#8F3D00;     /* deep burnt — emphasis, borders */
+  --yam-ink:#5A2700;      /* darkest burnt */
+  --ink:#2A1B10;          /* primary text (warm espresso) */
+  --ink-soft:#6E5746;     /* secondary text */
+  --ink-faint:#A48E7C;    /* tertiary / captions */
+  --paper:#FBF5EC;        /* page field (warm cream-white) */
+  --paper-2:#F4E8D8;      /* panels */
+  --card:#FFFFFF;
+  --line:#E8D8C4;         /* hairline */
+  --line-strong:#D8C2A8;
+  --amber:#E29A2C;        /* secondary accent (sparingly) */
+  --good:#1E7A4C;         /* correct */
+  --good-bg:#E7F2EA;
+  --bad:#C0392B;          /* incorrect */
+  --bad-bg:#F8E7E4;
+  --dark:#1C1206;         /* offstage + section slides */
+  --dark-2:#2A1B0C;
+  --shadow:0 18px 40px -22px rgba(58,33,10,.45);
+  --shadow-sm:0 8px 20px -14px rgba(58,33,10,.5);
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  /* component palette (9 mission components) */
+  --c1:#CC5801; --c2:#1E7A4C; --c3:#2D6CB0; --c4:#7A4DB3;
+  --c5:#D98C00; --c6:#C0392B; --c7:#0E8A8A; --c8:#8A6D2F; --c9:#B5447E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--sans);
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #3a2410 0%, transparent 60%),
+    var(--dark);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+
+/* ---------- viewport + scaled stage ---------- */
+.viewport{
+  position:fixed; inset:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.stage{
+  width:1280px; height:720px;
+  position:relative;
+  transform-origin:center center;
+  background:var(--paper);
+  box-shadow:0 40px 120px -30px rgba(0,0,0,.7);
+  overflow:hidden;
+  border-radius:6px;
+}
+
+/* ---------- slides ---------- */
+.slide{
+  position:absolute; inset:0;
+  padding:62px 72px 78px;
+  display:none;
+  flex-direction:column;
+  background:var(--paper);
+}
+.slide.active{display:flex}
+.slide.anim > *{opacity:0; transform:translateY(14px); animation:rise .5s cubic-bezier(.2,.7,.2,1) forwards}
+.slide.anim > *:nth-child(1){animation-delay:.02s}
+.slide.anim > *:nth-child(2){animation-delay:.08s}
+.slide.anim > *:nth-child(3){animation-delay:.14s}
+.slide.anim > *:nth-child(4){animation-delay:.20s}
+.slide.anim > *:nth-child(5){animation-delay:.26s}
+.slide.anim > *:nth-child(6){animation-delay:.32s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .slide.anim > *{animation:none;opacity:1;transform:none}
+}
+
+/* ---------- shared type ---------- */
+.kicker{
+  font-size:12.5px; font-weight:800; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--yam); display:flex; align-items:center; gap:10px; margin-bottom:14px;
+}
+.kicker::before{content:""; width:26px; height:3px; background:var(--yam); border-radius:2px; display:inline-block}
+.kicker .lo{color:var(--ink-faint); font-weight:700; letter-spacing:.12em}
+h1.title{font-size:80px; font-weight:800; line-height:.98; letter-spacing:-.02em; color:var(--ink)}
+h2.head{font-size:42px; font-weight:800; line-height:1.04; letter-spacing:-.015em; color:var(--ink); margin-bottom:16px}
+h2.head .accent{color:var(--yam)}
+.lead{font-size:21px; line-height:1.5; color:var(--ink-soft); max-width:62ch}
+p{font-size:18px; line-height:1.55; color:var(--ink-soft)}
+strong{color:var(--ink); font-weight:700}
+.serif{font-family:var(--serif)}
+
+/* ---------- footer / nav ---------- */
+.footer{
+  position:absolute; left:0; right:0; bottom:0; height:46px;
+  display:flex; align-items:center; gap:16px;
+  padding:0 24px; z-index:30;
+  background:linear-gradient(to top, rgba(251,245,236,.96), rgba(251,245,236,0));
+}
+.brandmark{font-size:12px; font-weight:800; letter-spacing:.08em; color:var(--yam-deep); white-space:nowrap}
+.brandmark span{color:var(--ink-faint); font-weight:600}
+.progress{flex:1; height:5px; background:var(--line); border-radius:3px; overflow:hidden}
+.progress .bar{height:100%; width:0; background:linear-gradient(90deg,var(--yam),var(--yam-bright)); border-radius:3px; transition:width .35s ease}
+.counter{font-size:12.5px; font-weight:800; color:var(--ink); letter-spacing:.04em; white-space:nowrap; min-width:62px; text-align:right}
+.counter b{color:var(--yam)}
+.navbtns{display:flex; gap:7px}
+.navbtns button, .iconbtn{
+  width:30px; height:30px; border-radius:8px; border:1.5px solid var(--line-strong);
+  background:var(--card); color:var(--ink); font-size:15px; cursor:pointer; line-height:1;
+  display:flex; align-items:center; justify-content:center; transition:.16s;
+}
+.navbtns button:hover, .iconbtn:hover{background:var(--yam); color:#fff; border-color:var(--yam)}
+.navbtns button:disabled{opacity:.32; cursor:default; background:var(--card); color:var(--ink); border-color:var(--line)}
+:focus-visible{outline:3px solid var(--yam-bright); outline-offset:2px; border-radius:4px}
+
+/* shared footer dark variant (toggled by JS on dark slides) */
+.footer.dark{background:linear-gradient(to top, rgba(22,13,4,.95), rgba(22,13,4,0))}
+.footer.dark .brandmark{color:var(--yam-bright)}
+.footer.dark .brandmark span{color:rgba(244,232,216,.5)}
+.footer.dark .progress{background:rgba(244,232,216,.18)}
+.footer.dark .counter{color:#F4E8D8}
+.footer.dark .navbtns button, .footer.dark .iconbtn{background:transparent; color:#F4E8D8; border-color:rgba(244,232,216,.35)}
+.footer.dark .navbtns button:hover, .footer.dark .iconbtn:hover{background:var(--yam-bright); border-color:var(--yam-bright); color:#fff}
+.footer.dark .navbtns button:disabled{opacity:.3; background:transparent; color:#F4E8D8}
+.stamp.dark{color:rgba(244,232,216,.45)} .stamp.dark b{color:var(--yam-bright)}
+
+/* ---------- page number stamp (top right) ---------- */
+.stamp{position:absolute; top:34px; right:40px; font-size:13px; font-weight:800; color:var(--ink-faint); letter-spacing:.06em; z-index:5}
+.stamp b{color:var(--yam)}
+
+/* =========================================================
+   TITLE SLIDE
+   ========================================================= */
+.slide--title{justify-content:center; background:
+   linear-gradient(135deg,#FDF8F0 0%, #F7ECDC 100%);
+   overflow:hidden;}
+.title-grid{position:relative; z-index:2}
+.title-tag{display:inline-flex; align-items:center; gap:9px; background:var(--ink); color:#F7ECDC;
+  font-size:12.5px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; padding:8px 15px; border-radius:30px; margin-bottom:24px}
+.title-tag i{width:7px; height:7px; border-radius:50%; background:var(--yam); display:inline-block; font-style:normal}
+h1.title .l2{display:block; color:var(--yam)}
+.title-sub{margin-top:22px; font-size:20px; color:var(--ink-soft); max-width:54ch; line-height:1.5}
+.title-meta{margin-top:30px; display:flex; gap:30px; flex-wrap:wrap}
+.title-meta .m{border-left:3px solid var(--yam); padding-left:13px}
+.title-meta .m .k{font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint)}
+.title-meta .m .v{font-size:16px; font-weight:700; color:var(--ink); margin-top:3px}
+.title-orb{position:absolute; right:-160px; top:-120px; width:620px; height:620px; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, var(--yam-bright), var(--yam) 45%, var(--yam-deep) 100%);
+  opacity:.14; filter:blur(2px); z-index:1}
+.title-rings{position:absolute; right:60px; bottom:-180px; width:460px; height:460px; z-index:1; opacity:.5}
+.title-rings circle{fill:none; stroke:var(--yam); stroke-opacity:.25}
+
+/* =========================================================
+   SECTION DIVIDER (dark)
+   ========================================================= */
+.slide--section{background:
+   radial-gradient(900px 600px at 78% 30%, #4a2c12 0%, transparent 60%),
+   linear-gradient(160deg,#241606,#160d04);
+   justify-content:center; color:#F4E8D8}
+.slide--section .kicker{color:var(--yam-bright)}
+.slide--section .kicker::before{background:var(--yam-bright)}
+.sec-num{font-size:150px; font-weight:800; line-height:.8; color:transparent;
+  -webkit-text-stroke:2px rgba(242,121,42,.55); letter-spacing:-.03em; margin-bottom:6px}
+.slide--section h2{font-size:58px; font-weight:800; color:#FBF1E2; line-height:1.02; letter-spacing:-.02em; max-width:20ch}
+.slide--section .sec-sub{margin-top:18px; font-size:20px; color:#D8C3A8; max-width:58ch; line-height:1.5}
+.slide--section .stamp{color:rgba(244,232,216,.4)}
+.slide--section .footer{background:linear-gradient(to top, rgba(22,13,4,.95), rgba(22,13,4,0))}
+.slide--section .brandmark{color:var(--yam-bright)}
+.slide--section .brandmark span{color:rgba(244,232,216,.5)}
+.slide--section .progress{background:rgba(244,232,216,.18)}
+.slide--section .navbtns button, .slide--section .iconbtn{background:transparent; color:#F4E8D8; border-color:rgba(244,232,216,.35)}
+.slide--section .navbtns button:hover{background:var(--yam-bright); border-color:var(--yam-bright); color:#fff}
+.slide--section .counter{color:#F4E8D8}
+
+/* =========================================================
+   CONTENT BUILDING BLOCKS
+   ========================================================= */
+.body-wrap{flex:1; min-height:0; display:flex; flex-direction:column}
+.two-col{display:grid; grid-template-columns:1fr 1fr; gap:30px; flex:1; min-height:0}
+.two-col.wide-left{grid-template-columns:1.25fr 1fr}
+.two-col.wide-right{grid-template-columns:1fr 1.3fr}
+
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 24px; box-shadow:var(--shadow-sm)}
+.card.flush{padding:0; overflow:hidden}
+.panel{background:var(--paper-2); border:1px solid var(--line); border-radius:14px; padding:22px 24px}
+.panel-yam{background:linear-gradient(150deg,var(--yam),var(--yam-deep)); color:#FCEFE0; border:none; border-radius:14px; padding:24px 26px; box-shadow:var(--shadow)}
+.panel-yam h3{color:#fff} .panel-yam p, .panel-yam li{color:#FBE6D2}
+.panel-ink{background:var(--ink); color:#F2E6D6; border-radius:14px; padding:24px 26px}
+
+h3.sub{font-size:15px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--yam-deep); margin-bottom:12px}
+h3.subdark{color:var(--yam-bright)}
+
+/* feature list */
+ul.feat{list-style:none; display:flex; flex-direction:column; gap:12px}
+ul.feat li{display:flex; gap:12px; font-size:17px; line-height:1.45; color:var(--ink-soft)}
+ul.feat li b{color:var(--ink)}
+ul.feat li .ic{flex:none; width:26px; height:26px; border-radius:8px; background:var(--yam); color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; margin-top:1px}
+
+/* numbered objective grid */
+.obj-grid{display:grid; grid-template-columns:1fr 1fr; gap:13px 26px; flex:1; align-content:center}
+.obj{display:flex; gap:14px; align-items:flex-start}
+.obj .n{flex:none; font-family:var(--serif); font-size:30px; font-weight:800; color:var(--yam); line-height:1; width:54px}
+.obj .t{font-size:16.5px; line-height:1.36; color:var(--ink); padding-top:5px}
+.obj .t b{display:block; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:2px; font-weight:800}
+
+/* stat row */
+.stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:6px}
+.stat{background:var(--card); border:1px solid var(--line); border-radius:13px; padding:18px 20px; text-align:left}
+.stat .big{font-size:46px; font-weight:800; color:var(--yam); line-height:1; letter-spacing:-.02em}
+.stat .lbl{font-size:14.5px; color:var(--ink-soft); margin-top:7px; line-height:1.35}
+
+/* pills / chips */
+.chips{display:flex; flex-wrap:wrap; gap:9px}
+.chip{font-size:14px; font-weight:700; padding:8px 14px; border-radius:30px; background:var(--paper-2); border:1.5px solid var(--line-strong); color:var(--ink)}
+.chip.on{background:var(--yam); border-color:var(--yam); color:#fff}
+
+/* quote slide */
+.slide--quote{justify-content:center; background:linear-gradient(135deg,#FDF8F0,#F4E8D6)}
+.bigquote{font-family:var(--serif); font-size:40px; line-height:1.25; color:var(--ink); font-style:italic; max-width:24ch; position:relative}
+.bigquote .mark{font-size:120px; color:var(--yam); opacity:.25; position:absolute; left:-14px; top:-66px; font-family:var(--serif)}
+.quote-by{margin-top:26px; font-size:16px; font-weight:800; letter-spacing:.06em; color:var(--yam-deep); text-transform:uppercase}
+.quote-by span{display:block; text-transform:none; letter-spacing:0; font-weight:600; color:var(--ink-faint); margin-top:4px; font-size:15px}
+
+/* tables */
+.tbl{width:100%; border-collapse:collapse; font-size:15.5px}
+.tbl th{background:var(--ink); color:#F2E6D6; text-align:left; padding:11px 16px; font-weight:700; font-size:13px; letter-spacing:.05em; text-transform:uppercase}
+.tbl th:first-child{border-top-left-radius:10px} .tbl th:last-child{border-top-right-radius:10px}
+.tbl td{padding:11px 16px; border-bottom:1px solid var(--line); color:var(--ink-soft); vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:nth-child(even) td{background:var(--paper)}
+.tbl td b{color:var(--ink)}
+.tag-ok{display:inline-block; font-size:12px; font-weight:800; color:var(--good); background:var(--good-bg); padding:2px 9px; border-radius:20px}
+.tag-no{display:inline-block; font-size:12px; font-weight:800; color:var(--bad); background:var(--bad-bg); padding:2px 9px; border-radius:20px}
+
+/* example statement card */
+.exq{background:var(--paper-2); border-left:4px solid var(--yam); border-radius:0 12px 12px 0; padding:16px 20px; font-family:var(--serif); font-style:italic; font-size:18px; color:var(--ink); line-height:1.45}
+.exq .co{display:block; font-family:var(--sans); font-style:normal; font-weight:800; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--yam-deep); margin-bottom:7px}
+
+/* =========================================================
+   TOOL FRAME (the "apps")
+   ========================================================= */
+.toolframe{flex:1; min-height:0; display:flex; flex-direction:column; background:var(--card);
+  border:1px solid var(--line-strong); border-radius:16px; overflow:hidden; box-shadow:var(--shadow)}
+.tool-top{display:flex; align-items:center; gap:12px; padding:12px 18px; background:linear-gradient(180deg,#2A1B0C,#201406); color:#F4E8D8; flex:none}
+.tool-top .dots{display:flex; gap:6px}
+.tool-top .dots i{width:11px; height:11px; border-radius:50%; display:inline-block}
+.dots i:nth-child(1){background:#E06A4A} .dots i:nth-child(2){background:#E2A93D} .dots i:nth-child(3){background:#5BB97E}
+.tool-top .tname{font-size:14px; font-weight:800; letter-spacing:.03em}
+.tool-top .tbadge{margin-left:auto; font-size:10.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+  background:var(--yam); color:#fff; padding:4px 11px; border-radius:20px}
+.tool-body{flex:1; min-height:0; padding:20px 24px; overflow:auto; display:flex; flex-direction:column}
+.tool-hint{font-size:13.5px; color:var(--ink-faint); margin-bottom:14px; display:flex; align-items:center; gap:8px}
+.tool-hint b{color:var(--yam-deep)}
+
+/* controls */
+.btn{font-family:var(--sans); font-size:14.5px; font-weight:700; padding:10px 18px; border-radius:10px; border:1.5px solid var(--yam);
+  background:var(--yam); color:#fff; cursor:pointer; transition:.16s}
+.btn:hover{background:var(--yam-deep); border-color:var(--yam-deep)}
+.btn.ghost{background:transparent; color:var(--yam-deep)}
+.btn.ghost:hover{background:var(--paper-2); color:var(--yam-deep)}
+.btn.sm{font-size:13px; padding:7px 13px}
+.btn.dark{background:var(--ink); border-color:var(--ink)} .btn.dark:hover{background:#3c2716}
+select, input[type=text], textarea{font-family:var(--sans); font-size:15px; color:var(--ink); background:var(--paper);
+  border:1.5px solid var(--line-strong); border-radius:10px; padding:10px 13px; width:100%}
+select:focus, input:focus, textarea:focus{outline:none; border-color:var(--yam); background:#fff}
+textarea{resize:none; line-height:1.5}
+label.fld{display:block; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:6px}
+
+/* toggle option (for self-assessment) */
+.optrow{display:flex; flex-direction:column; gap:9px}
+.opt{display:flex; align-items:center; gap:13px; padding:11px 14px; border:1.5px solid var(--line-strong); border-radius:11px;
+  background:var(--paper); cursor:pointer; transition:.14s; user-select:none}
+.opt:hover{border-color:var(--yam); background:#fff}
+.opt.on{border-color:var(--yam); background:#FFF4EB}
+.opt .box{flex:none; width:24px; height:24px; border-radius:7px; border:2px solid var(--line-strong); background:#fff;
+  display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; font-size:14px; transition:.14s}
+.opt.on .box{background:var(--yam); border-color:var(--yam)}
+.opt .lab{font-size:15px; color:var(--ink); line-height:1.3}
+.opt .lab b{display:block; font-size:12px; color:var(--ink-faint); font-weight:700; margin-top:2px}
+
+/* scoredial */
+.dial{display:flex; align-items:center; gap:18px}
+.dial svg{flex:none}
+.dial .ring-bg{stroke:var(--line); stroke-width:11; fill:none}
+.dial .ring-fg{stroke:var(--yam); stroke-width:11; fill:none; stroke-linecap:round; transition:stroke-dashoffset .5s ease, stroke .3s}
+.dial .num{font-size:34px; font-weight:800; fill:var(--ink)}
+.dial .den{font-size:14px; font-weight:700; fill:var(--ink-faint)}
+.verdict{font-size:15px; line-height:1.45; color:var(--ink-soft)}
+.verdict .v-title{font-size:18px; font-weight:800; color:var(--ink); display:block; margin-bottom:5px}
+
+/* meter bar */
+.meter{height:12px; background:var(--line); border-radius:8px; overflow:hidden; margin-top:8px}
+.meter .fill{height:100%; width:0; background:linear-gradient(90deg,var(--yam),var(--yam-bright)); transition:width .4s ease}
+.meter.green .fill{background:linear-gradient(90deg,var(--good),#3da06a)}
+.meter.red .fill{background:linear-gradient(90deg,var(--bad),#d4604f)}
+
+/* component legend chips */
+.legend{display:flex; flex-wrap:wrap; gap:7px}
+.lchip{font-size:11.5px; font-weight:800; padding:4px 10px; border-radius:20px; color:#fff; display:inline-flex; align-items:center; gap:5px; opacity:.4; transition:.2s}
+.lchip.lit{opacity:1}
+.lchip .dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.7)}
+
+/* segmented highlighted statement */
+.segtext{font-size:18px; line-height:1.85; color:var(--ink)}
+.seg{padding:2px 4px; border-radius:5px; transition:.25s; position:relative}
+.seg.tagged{color:#fff; font-weight:600}
+/* SCSU live highlight toggle */
+#sc-new-mission .cseg{transition:color .25s, background .25s; border-radius:4px; padding:0 2px}
+#sc-new-mission.hl .cc1{color:var(--c1); font-weight:700} #sc-new-mission.hl .cc2{color:var(--c2); font-weight:700}
+#sc-new-mission.hl .cc3{color:var(--c3); font-weight:700} #sc-new-mission.hl .cc4{color:var(--c4); font-weight:700}
+#sc-new-mission.hl .cc5{color:var(--c5); font-weight:700} #sc-new-mission.hl .cc6{color:var(--c6); font-weight:700}
+#sc-new-mission.hl .cc7{color:var(--c7); font-weight:700} #sc-new-mission.hl .cc8{color:var(--c8); font-weight:700}
+#sc-new-mission.hl .cc9{color:var(--c9); font-weight:700}
+
+/* mc question */
+.mcq .q{font-family:var(--serif); font-style:italic; font-size:21px; line-height:1.4; color:var(--ink); background:var(--paper-2);
+  border-left:4px solid var(--yam); padding:16px 20px; border-radius:0 12px 12px 0; margin-bottom:16px}
+.mc-opts{display:grid; grid-template-columns:1fr 1fr; gap:11px}
+.mc-opt{padding:13px 16px; border:1.5px solid var(--line-strong); border-radius:11px; background:var(--paper); cursor:pointer;
+  font-size:15.5px; font-weight:600; color:var(--ink); text-align:left; transition:.14s}
+.mc-opt:hover{border-color:var(--yam); background:#fff}
+.mc-opt.correct{border-color:var(--good); background:var(--good-bg); color:var(--good)}
+.mc-opt.wrong{border-color:var(--bad); background:var(--bad-bg); color:var(--bad)}
+.mc-opt:disabled{cursor:default}
+.scorebar{display:flex; align-items:center; gap:14px; margin-bottom:14px}
+.scorebar .sc{font-size:13px; font-weight:800; color:var(--ink); background:var(--paper-2); border:1.5px solid var(--line); padding:6px 13px; border-radius:20px}
+.scorebar .sc b{color:var(--yam)}
+.feedline{font-size:15px; font-weight:700; min-height:22px; margin-top:13px}
+.feedline.ok{color:var(--good)} .feedline.no{color:var(--bad)}
+
+/* ranking rows */
+.ranklist{display:flex; flex-direction:column; gap:7px}
+.rankrow{display:flex; align-items:center; gap:12px; padding:9px 13px; border:1.5px solid var(--line-strong); border-radius:11px; background:var(--paper); transition:.2s}
+.rankrow .pos{flex:none; width:30px; height:30px; border-radius:8px; background:var(--ink); color:#fff; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center}
+.rankrow .nm{flex:1; font-size:15.5px; font-weight:700; color:var(--ink)}
+.rankrow .arrows{display:flex; flex-direction:column; gap:2px}
+.rankrow .arrows button{width:26px; height:18px; border:none; background:var(--paper-2); border-radius:5px; cursor:pointer; color:var(--ink); font-size:11px; line-height:1}
+.rankrow .arrows button:hover{background:var(--yam); color:#fff}
+.rankrow.top3{border-color:var(--yam); background:#FFF4EB}
+.rankrow.top3 .pos{background:var(--yam)}
+.rankrow .badge{font-size:11px; font-weight:800; color:var(--good); background:var(--good-bg); padding:3px 8px; border-radius:14px}
+.rankrow .badge.miss{color:var(--bad); background:var(--bad-bg)}
+
+/* report card */
+.report{display:flex; flex-direction:column; gap:10px}
+.rcrow{display:flex; align-items:center; gap:13px; padding:12px 15px; border:1.5px solid var(--line); border-radius:11px; background:var(--paper)}
+.rcrow .rcic{flex:none; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; color:#fff; font-size:15px}
+.rcrow.pass .rcic{background:var(--good)} .rcrow.fail .rcic{background:var(--bad)} .rcrow.info .rcic{background:var(--ink-faint)}
+.rcrow .rctxt{flex:1; font-size:15px; color:var(--ink)}
+.rcrow .rctxt b{display:block; font-size:12.5px; color:var(--ink-faint); font-weight:700; margin-top:1px}
+.rcrow .rcval{font-size:18px; font-weight:800; color:var(--ink)}
+.gradebadge{display:inline-flex; flex-direction:column; align-items:center; justify-content:center; width:96px; height:96px; border-radius:18px;
+  background:linear-gradient(150deg,var(--yam),var(--yam-deep)); color:#fff; box-shadow:var(--shadow)}
+.gradebadge .g{font-size:40px; font-weight:800; line-height:1} .gradebadge .gl{font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; opacity:.9; margin-top:3px}
+
+/* model explorer */
+.model{display:grid; grid-template-rows:auto 1fr auto; gap:9px; height:100%}
+.model .band{padding:9px; border-radius:9px; text-align:center; font-size:12.5px; font-weight:800; letter-spacing:.04em; color:#fff; cursor:pointer; border:none; transition:.16s; background:#8A6D2F}
+.model .band:hover{filter:brightness(1.08)}
+.model .row{display:grid; grid-template-columns:repeat(7,1fr); gap:9px; align-items:stretch}
+.model .mbox{border:none; border-radius:10px; padding:10px 8px; color:#fff; cursor:pointer; font-size:12.5px; font-weight:700; line-height:1.2;
+  display:flex; flex-direction:column; justify-content:center; gap:3px; transition:.16s; text-align:center; min-height:88px}
+.model .mbox:hover{transform:translateY(-2px); box-shadow:var(--shadow-sm)}
+.model .mbox .ch{font-size:10px; font-weight:800; opacity:.85; letter-spacing:.05em}
+.model .mbox.here{outline:3px solid #fff; box-shadow:0 0 0 3px var(--yam)}
+.model .mbox.dim{opacity:.92}
+.mx-info{background:var(--paper-2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; min-height:104px}
+.mx-info .mt{font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--yam-deep)}
+.mx-info h4{font-size:19px; color:var(--ink); margin:3px 0 6px}
+.mx-info p{font-size:14.5px; line-height:1.45}
+
+/* builder grid */
+.build-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:11px}
+.bfield label{font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); display:flex; align-items:center; gap:6px; margin-bottom:5px}
+.bfield label .num{width:18px; height:18px; border-radius:5px; background:var(--yam); color:#fff; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center}
+.bfield input{font-size:13.5px; padding:8px 11px}
+.assembled{background:var(--paper-2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; font-family:var(--serif); font-size:17px; line-height:1.55; color:var(--ink); min-height:90px}
+.assembled .ph{color:var(--ink-faint); font-style:italic}
+
+/* tabs */
+.tabs{display:flex; gap:8px; margin-bottom:16px}
+.tab{font-size:14px; font-weight:800; padding:9px 20px; border-radius:10px 10px 0 0; border:1.5px solid var(--line-strong); border-bottom:none;
+  background:var(--paper-2); color:var(--ink-soft); cursor:pointer}
+.tab.on{background:var(--yam); color:#fff; border-color:var(--yam)}
+
+/* compare cols */
+.cmp{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.cmp .ccol{border:1.5px solid var(--line); border-radius:12px; overflow:hidden}
+.cmp .ccap{padding:9px 15px; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#fff}
+.cmp .ccap.old{background:var(--ink-faint)} .cmp .ccap.new{background:var(--yam)}
+.cmp .cbody{padding:15px 17px; font-family:var(--serif); font-size:16px; line-height:1.5; color:var(--ink); font-style:italic}
+
+/* misc utility */
+.spacer{flex:1}
+.row{display:flex; gap:12px; align-items:center}
+.row.wrap{flex-wrap:wrap}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}
+.center{text-align:center}
+.divider{height:1px; background:var(--line); margin:14px 0}
+.note{font-size:13px; color:var(--ink-faint); line-height:1.45}
+.kbd{font-family:var(--sans); font-size:12px; font-weight:700; background:var(--paper-2); border:1px solid var(--line-strong); border-bottom-width:2px; border-radius:6px; padding:2px 7px; color:var(--ink)}
+
+/* intro hint overlay */
+.hint-toast{position:absolute; bottom:58px; left:50%; transform:translateX(-50%); z-index:40;
+  background:var(--ink); color:#F4E8D8; font-size:13.5px; font-weight:600; padding:10px 18px; border-radius:30px; box-shadow:var(--shadow);
+  display:flex; align-items:center; gap:10px; animation:fadehint 6s forwards}
+.hint-toast b{color:var(--yam-bright)}
+@keyframes fadehint{0%,80%{opacity:1}100%{opacity:0; visibility:hidden}}
+
+/* too-small fallback note */
+.rotate-note{display:none}
+</style>
+</head>
+<body>
+<div class="viewport">
+  <div class="stage" id="stage">
+<!-- ===================== SLIDES INJECTED BELOW ===================== -->
+
+<!-- 1 · TITLE -->
+<section class="slide slide--title active anim" data-title="Title">
+  <div class="title-orb"></div>
+  <svg class="title-rings" viewBox="0 0 460 460"><circle cx="230" cy="230" r="80"/><circle cx="230" cy="230" r="140"/><circle cx="230" cy="230" r="200"/></svg>
+  <div class="title-grid">
+    <div class="title-tag"><i></i>MGMT 497 · Strategic Management · Chapter 2</div>
+    <h1 class="title">Business Vision<span class="l2">&amp; Mission</span></h1>
+    <div class="title-sub">What do we want to <b>become</b>, and what <b>is our business</b>? A live, interactive walkthrough of Chapter&nbsp;2 — plus Assignment&nbsp;3, the St.&nbsp;Cloud State University vision &amp; mission makeover.</div>
+    <div class="title-meta">
+      <div class="m"><div class="k">Prepared by</div><div class="v">Naomie Bambara</div></div>
+      <div class="m"><div class="k">Source text</div><div class="v">David — Strategic Management, 17e</div></div>
+      <div class="m"><div class="k">Inside</div><div class="v">10 hands-on tools · 50+ slides</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · ROADMAP -->
+<section class="slide anim" data-title="Roadmap">
+  <div class="kicker">The plan <span class="lo">· how this deck flows</span></div>
+  <h2 class="head">Where we're headed</h2>
+  <div class="body-wrap">
+    <div class="obj-grid" style="grid-template-columns:1fr 1fr 1fr; align-content:start; gap:16px 30px; margin-top:8px">
+      <div class="obj"><div class="n">01</div><div class="t"><b>Foundations</b>The strategic-management model &amp; where vision/mission sit</div></div>
+      <div class="obj"><div class="n">02</div><div class="t"><b>Core values</b>The ethical bedrock that almost never changes</div></div>
+      <div class="obj"><div class="n">03</div><div class="t"><b>Vision</b>"What do we want to become?" &amp; the 5-out-of-5 test</div></div>
+      <div class="obj"><div class="n">04</div><div class="t"><b>Mission</b>"What is our business?" — 10 traits, 9 components</div></div>
+      <div class="obj"><div class="n">05</div><div class="t"><b>Benefits &amp; process</b>Why statements pay off, and how to write them</div></div>
+      <div class="obj"><div class="n">06</div><div class="t"><b>Cases</b>FedEx, Facebook, Ford — the chapter in the wild</div></div>
+      <div class="obj"><div class="n">07</div><div class="t"><b>Assignment 3</b>Diagnosing &amp; rebuilding SCSU's statements</div></div>
+      <div class="obj"><div class="n">08</div><div class="t"><b>10 live tools</b>Score, build, sort &amp; grade — no coding needed</div></div>
+    </div>
+    <div class="panel-yam mt20" style="display:flex; align-items:center; gap:14px; padding:16px 22px">
+      <div style="font-size:30px">🛠️</div>
+      <div style="font-size:16px; line-height:1.4; color:#FBE6D2">Slides marked with a tool let <b style="color:#fff">anyone</b> click, type, and explore — every "app" runs right inside the slide. No setup, no code, nothing to install.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · LEARNING OBJECTIVES -->
+<section class="slide anim" data-title="Learning Objectives">
+  <div class="kicker">Chapter 2 · Learning Objectives <span class="lo">· 2-1 → 2-8</span></div>
+  <h2 class="head">What you'll be able to do</h2>
+  <div class="body-wrap">
+    <div class="obj-grid">
+      <div class="obj"><div class="n">2-1</div><div class="t"><b>Core values</b>Explain why core-values statements matter</div></div>
+      <div class="obj"><div class="n">2-2</div><div class="t"><b>Vision · role</b>Describe the nature and role of vision statements</div></div>
+      <div class="obj"><div class="n">2-3</div><div class="t"><b>Vision · traits</b>Identify the characteristics of a vision statement</div></div>
+      <div class="obj"><div class="n">2-4</div><div class="t"><b>Mission · role</b>Describe the nature and role of mission statements</div></div>
+      <div class="obj"><div class="n">2-5</div><div class="t"><b>Mission · traits</b>Discuss what makes a mission statement effective</div></div>
+      <div class="obj"><div class="n">2-6</div><div class="t"><b>Components</b>Identify the components of mission statements</div></div>
+      <div class="obj"><div class="n">2-7</div><div class="t"><b>Benefits</b>Explain the payoff of clear vision &amp; mission</div></div>
+      <div class="obj"><div class="n">2-8</div><div class="t"><b>Write &amp; evaluate</b>Evaluate and write statements for any organization</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · FIRST STEP -->
+<section class="slide anim" data-title="The First Step">
+  <div class="kicker">Foundations <span class="lo">· LO 2-2</span></div>
+  <h2 class="head">The <span class="accent">first step</span> in strategic management</h2>
+  <div class="two-col wide-left">
+    <div>
+      <p style="font-size:19px">Practitioners and academics agree: carefully prepared <strong>vision and mission statements</strong> are step one. Get them right and every later choice — analysis, strategy, structure, evaluation — has a north star to aim at.</p>
+      <ul class="feat mt20">
+        <li><span class="ic">?</span><div><b>Vision</b> answers <i>"What do we want to become?"</i></div></li>
+        <li><span class="ic">!</span><div><b>Mission</b> answers <i>"What is our business?"</i></div></li>
+        <li><span class="ic">★</span><div><b>Core values</b> answer <i>"What is our foundation?"</i></div></li>
+      </ul>
+    </div>
+    <div class="panel-ink" style="display:flex; flex-direction:column; justify-content:center">
+      <div class="serif" style="font-size:25px; line-height:1.35; color:#FBF1E2; font-style:italic">"Where there is no vision, the people perish."</div>
+      <div style="margin-top:14px; font-size:13px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--yam-bright)">Proverbs 29:18 — quoted by David</div>
+      <div class="divider" style="background:rgba(244,232,216,.18); margin:18px 0"></div>
+      <p style="color:#D8C3A8; font-size:15px">Drucker calls developing a clear vision and mission the <b style="color:#fff">"first responsibility of strategists."</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · THE MODEL -->
+<section class="slide anim" data-title="The Model">
+  <div class="kicker">Foundations · Figure 2-1 <span class="lo">· the big picture</span></div>
+  <h2 class="head">The comprehensive strategic-management model</h2>
+  <div class="two-col wide-right">
+    <div>
+      <p>Strategy unfolds in three stages, with a constant <strong>feedback loop</strong>. Vision &amp; mission (Chapter&nbsp;2) sit at the very front of <strong>formulation</strong>.</p>
+      <div class="mt16" style="display:flex; flex-direction:column; gap:11px">
+        <div class="card" style="padding:14px 18px; border-left:4px solid var(--yam)"><b style="color:var(--ink)">1 · Formulation</b><div class="note" style="margin-top:3px">Vision/mission → external &amp; internal assessment → strategy choice (Ch 2–6)</div></div>
+        <div class="card" style="padding:14px 18px; border-left:4px solid var(--amber)"><b style="color:var(--ink)">2 · Implementation</b><div class="note" style="margin-top:3px">Management, marketing, finance &amp; accounting issues (Ch 7–8)</div></div>
+        <div class="card" style="padding:14px 18px; border-left:4px solid var(--ink)"><b style="color:var(--ink)">3 · Evaluation</b><div class="note" style="margin-top:3px">Measure, monitor, govern, correct (Ch 9)</div></div>
+      </div>
+      <p class="note mt16">Wrapping it all: ethics &amp; sustainability (Ch 10) and global issues (Ch 11). Next slide lets you click through every box.</p>
+    </div>
+    <div class="panel" style="display:flex; align-items:center; justify-content:center; background:linear-gradient(160deg,#FDF8F0,#F4E8D6)">
+      <svg viewBox="0 0 420 360" style="width:100%; max-width:400px">
+        <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8F3D00"/></marker></defs>
+        <rect x="120" y="14" width="180" height="30" rx="8" fill="#C0392B"/><text x="210" y="33" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Ethics &amp; Sustainability</text>
+        <rect x="20" y="150" width="86" height="58" rx="9" fill="#CC5801"/><text x="63" y="175" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">Vision &amp;</text><text x="63" y="190" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">Mission</text>
+        <rect x="125" y="150" width="76" height="58" rx="9" fill="#1E7A4C"/><text x="163" y="183" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Strategy</text>
+        <rect x="218" y="150" width="76" height="58" rx="9" fill="#2D6CB0"/><text x="256" y="183" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Implement</text>
+        <rect x="311" y="150" width="86" height="58" rx="9" fill="#B5447E"/><text x="354" y="183" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Evaluate</text>
+        <rect x="20" y="240" width="86" height="44" rx="9" fill="#0E8A8A"/><text x="63" y="266" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">Internal/Ext</text>
+        <rect x="120" y="300" width="180" height="30" rx="8" fill="#C0392B"/><text x="210" y="319" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Global Issues</text>
+        <line x1="106" y1="179" x2="123" y2="179" stroke="#8F3D00" stroke-width="2" marker-end="url(#ah)"/>
+        <line x1="201" y1="179" x2="216" y2="179" stroke="#8F3D00" stroke-width="2" marker-end="url(#ah)"/>
+        <line x1="294" y1="179" x2="309" y2="179" stroke="#8F3D00" stroke-width="2" marker-end="url(#ah)"/>
+        <text x="210" y="120" text-anchor="middle" fill="#8F3D00" font-size="10" font-weight="800" letter-spacing="1">FEEDBACK LOOP</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · TOOL: MODEL EXPLORER -->
+<section class="slide anim" data-title="Tool · Model Explorer">
+  <div class="kicker">Interactive tool 01 <span class="lo">· click any stage</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">Strategic-Management Model Explorer</div><div class="tbadge">Click to learn</div></div>
+    <div class="tool-body">
+      <div class="tool-hint">👆 Tap any box below to see <b>what that stage does</b> and which chapter covers it. The highlighted box is where Chapter&nbsp;2 lives — the starting line.</div>
+      <div class="two-col wide-left" style="gap:20px">
+        <div class="model" id="mx-model">
+          <button class="band" data-mx="ethics" style="background:#C0392B">Ch 10 · Business Ethics, Sustainability &amp; Social Responsibility</button>
+          <div class="row">
+            <button class="mbox here" data-mx="vm" style="background:#CC5801; flex:1.3"><span>Vision &amp; Mission</span><span class="ch">CH 2 · YOU ARE HERE</span></button>
+            <button class="mbox" data-mx="ext" style="background:#1E7A4C; flex:1"><span>External Assessment</span><span class="ch">CH 3</span></button>
+            <button class="mbox" data-mx="int" style="background:#0E8A8A; flex:1"><span>Internal Assessment</span><span class="ch">CH 4</span></button>
+            <button class="mbox" data-mx="act" style="background:#2D6CB0; flex:1"><span>Strategies in Action</span><span class="ch">CH 5</span></button>
+          </div>
+          <div class="row">
+            <button class="mbox" data-mx="choice" style="background:#7A4DB3; flex:1"><span>Analysis &amp; Choice</span><span class="ch">CH 6</span></button>
+            <button class="mbox" data-mx="impl1" style="background:#D98C00; flex:1"><span>Implement · Mgmt &amp; Mktg</span><span class="ch">CH 7</span></button>
+            <button class="mbox" data-mx="impl2" style="background:#8A6D2F; flex:1"><span>Implement · Finance &amp; Acct</span><span class="ch">CH 8</span></button>
+            <button class="mbox" data-mx="eval" style="background:#B5447E; flex:1"><span>Evaluation &amp; Governance</span><span class="ch">CH 9</span></button>
+          </div>
+          <button class="band" data-mx="global" style="background:#C0392B">Ch 11 · Global &amp; International Issues</button>
+        </div>
+        <div class="mx-info" id="mx-info" style="min-height:auto; display:flex; flex-direction:column; justify-content:center">
+          <div class="mt">Stage detail</div>
+          <h4 id="mx-h">Vision &amp; Mission — the starting line</h4>
+          <p id="mx-p">Carefully prepared vision and mission statements are widely recognized as the <b>first step</b> in strategic management. Everything downstream — assessment, strategy choice, implementation, evaluation — aims at the direction these statements set.</p>
+          <div class="divider"></div>
+          <div class="note">Stage <b id="mx-stage" style="color:var(--yam-deep)">Formulation</b> · Chapter <b id="mx-num" style="color:var(--yam-deep)">2</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · BEGINS WITH IDEAS -->
+<section class="slide anim" data-title="It Begins With Ideas">
+  <div class="kicker">Foundations <span class="lo">· why statements exist</span></div>
+  <h2 class="head">Every business starts as <span class="accent">a set of beliefs</span></h2>
+  <div class="two-col">
+    <div>
+      <p>In the beginning, a new business is simply a collection of ideas — a belief that the firm can offer <strong>some product or service</strong>, to <strong>some customers</strong>, in <strong>some place</strong>, using <strong>some technology</strong>, at a profit.</p>
+      <p class="mt12">When those founding beliefs are written down, they become exactly what we now call core values, vision, and mission statements. As the firm grows, leaders revise them — but the original ideas usually still shine through.</p>
+    </div>
+    <div class="panel">
+      <h3 class="sub">Where you'll find them</h3>
+      <div class="chips">
+        <span class="chip">Front of annual reports</span><span class="chip">On the walls</span><span class="chip">Loan requests</span><span class="chip">Supplier agreements</span><span class="chip">Labor contracts</span><span class="chip">Business plans</span><span class="chip">Customer-service agreements</span>
+      </div>
+      <div class="divider"></div>
+      <p style="font-size:16px">Too many firms still have <strong>none of these</strong> — and miss a real chance to energize customers, employees, and shareholders.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · CORE VALUES -->
+<section class="slide anim" data-title="Core Values">
+  <div class="kicker">Core values · LO 2-1 <span class="lo">· "What is our foundation?"</span></div>
+  <h2 class="head">Core values: the ethical bedrock</h2>
+  <div class="two-col wide-left">
+    <div>
+      <p>A <strong>core-values statement</strong> declares a firm's commitment to things like integrity, fairness, discipline, teamwork, accountability, and continuous improvement. These provide the ethical foundation an excellent vision and mission are built on.</p>
+      <div class="panel-yam mt16" style="padding:18px 22px">
+        <div style="font-size:17px; line-height:1.45; color:#FBE6D2">The litmus test: <b style="color:#fff">great firms' core values almost never change.</b> They transcend technology shifts, fads, product cycles, and globalization. If a value is open to change later — it isn't really a core value.</div>
+      </div>
+    </div>
+    <div class="card" style="display:flex; flex-direction:column; gap:13px; justify-content:center">
+      <h3 class="sub">A value, distilled</h3>
+      <div style="display:flex; align-items:center; gap:14px"><div style="font-size:34px">🎢</div><div><b style="color:var(--ink)">Disney</b><div class="note">"To make people happy."</div></div></div>
+      <div style="display:flex; align-items:center; gap:14px"><div style="font-size:34px">🌐</div><div><b style="color:var(--ink)">A tech firm</b><div class="note">"To connect the world."</div></div></div>
+      <div style="display:flex; align-items:center; gap:14px"><div style="font-size:34px">🍗</div><div><b style="color:var(--ink)">Tyson Foods</b><div class="note">Truth, integrity &amp; faith-friendly stewardship of animals, land &amp; people.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · CORE VALUES EXAMPLES -->
+<section class="slide anim" data-title="Core Values · LinkedIn">
+  <div class="kicker">Core values · Global Capsule 2 <span class="lo">· clarity → global prominence</span></div>
+  <h2 class="head">How <span class="accent">LinkedIn</span> turned values into a vision</h2>
+  <div class="two-col wide-right">
+    <div>
+      <p>500M+ users in 200 countries — built on a clear set of values. CEO Jeff Weiner's three ingredients for great leadership: <strong>be clear on the vision</strong>, <strong>be brave</strong>, and <strong>be an effective communicator</strong>.</p>
+      <div class="exq mt16" style="font-size:16px"><span class="co">Weiner, on leadership</span>"A manager tells others what to do; a leader inspires others to do great things."</div>
+    </div>
+    <div class="card">
+      <h3 class="sub">LinkedIn's six core values</h3>
+      <div class="obj-grid" style="grid-template-columns:1fr 1fr; gap:12px 20px">
+        <div class="obj"><div class="n" style="font-size:22px; width:30px">1</div><div class="t" style="padding-top:2px; font-size:15px">Customers first</div></div>
+        <div class="obj"><div class="n" style="font-size:22px; width:30px">2</div><div class="t" style="padding-top:2px; font-size:15px">Relationships matter</div></div>
+        <div class="obj"><div class="n" style="font-size:22px; width:30px">3</div><div class="t" style="padding-top:2px; font-size:15px">Be open &amp; honest</div></div>
+        <div class="obj"><div class="n" style="font-size:22px; width:30px">4</div><div class="t" style="padding-top:2px; font-size:15px">Require excellence</div></div>
+        <div class="obj"><div class="n" style="font-size:22px; width:30px">5</div><div class="t" style="padding-top:2px; font-size:15px">Take intelligent risks</div></div>
+        <div class="obj"><div class="n" style="font-size:22px; width:30px">6</div><div class="t" style="padding-top:2px; font-size:15px">Act like an owner</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · TOOL: CORE VALUES BUILDER -->
+<section class="slide anim" data-title="Tool · Core Values Builder">
+  <div class="kicker">Interactive tool 02 <span class="lo">· build a values statement</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">Core-Values Builder</div><div class="tbadge">Tap to choose</div></div>
+    <div class="tool-body">
+      <div class="tool-hint">👆 Tap values to add them to your statement (pick up to <b>6</b>). Watch the statement assemble live below — just like a founder writing down what the firm stands for.</div>
+      <div class="two-col" style="gap:22px">
+        <div>
+          <label class="fld">The value palette — tap to toggle</label>
+          <div class="chips" id="cv-palette"></div>
+          <div class="note mt12">Remember: a real core value is one you'd <b style="color:var(--yam-deep)">never trade away</b>, even when the market changes.</div>
+        </div>
+        <div style="display:flex; flex-direction:column">
+          <label class="fld">Your live core-values statement</label>
+          <div class="assembled" id="cv-out" style="flex:1; display:flex; align-items:center"><span class="ph">Tap a few values to begin…</span></div>
+          <div class="row mt12"><span class="sc" id="cv-count" style="font-size:13px; font-weight:800; color:var(--ink); background:var(--paper-2); border:1.5px solid var(--line); padding:6px 13px; border-radius:20px">0 / 6 chosen</span><button class="btn ghost sm" id="cv-clear">Clear all</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · VISION STATEMENTS -->
+<section class="slide anim" data-title="Vision Statements">
+  <div class="kicker">Vision · LO 2-2 <span class="lo">· "What do we want to become?"</span></div>
+  <h2 class="head">Vision: the destination</h2>
+  <div class="two-col">
+    <div>
+      <p>A vision statement answers one question — <strong>"What do we want to become?"</strong> It comes <strong>before</strong> the mission and sets the long-term direction. Keep it short (ideally one sentence) and get as many managers as possible to help shape it.</p>
+      <p class="mt12">A good vision reveals the <strong>type of business</strong> and is written from the <strong>customer's perspective</strong>. "To be the best retail firm in the U.S." is too broad — that firm could sell anything from apples to zebras.</p>
+    </div>
+    <div class="panel-ink" style="display:flex; flex-direction:column; justify-content:center">
+      <div style="font-size:54px; line-height:1">🔭</div>
+      <h3 class="sub subdark mt16">Vision, in a nutshell</h3>
+      <ul class="feat" style="gap:9px">
+        <li style="color:#D8C3A8"><span class="ic">1</span><div style="color:#F2E6D6">Established <b style="color:#fff">first</b></div></li>
+        <li style="color:#D8C3A8"><span class="ic">2</span><div style="color:#F2E6D6">Describes a <b style="color:#fff">desired future</b></div></li>
+        <li style="color:#D8C3A8"><span class="ic">3</span><div style="color:#F2E6D6">Doable but <b style="color:#fff">challenging</b></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · WHY VISION MOTIVATES -->
+<section class="slide slide--quote anim" data-title="Why Vision Motivates">
+  <div class="stamp" style="position:absolute; top:34px; left:72px; right:auto">Vision · why it matters</div>
+  <div class="bigquote"><span class="mark">"</span>Keep the vision simple but elevated: "We make the world's fastest computers." You'll never get anyone to charge the machine guns only for financial objectives.</div>
+  <div class="quote-by">Reuben Mark, former CEO of Colgate<span>Profit alone won't motivate people — shared vision creates a commonality of interest that lifts workers out of routine.</span></div>
+</section>
+
+<!-- 13 · 5 CHARACTERISTICS -->
+<section class="slide anim" data-title="The 5-out-of-5 Test">
+  <div class="kicker">Vision · LO 2-3 <span class="lo">· the 5-out-of-5 test</span></div>
+  <h2 class="head">5 traits of a great vision statement</h2>
+  <div class="body-wrap">
+    <p class="lead" style="margin-bottom:18px">Score any vision against these five. A statement that hits all five is <strong>exemplary</strong> — call it the 5-out-of-5 test.</p>
+    <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:14px; flex:1; align-content:center">
+      <div class="card" style="text-align:center; padding:20px 14px"><div style="font-size:30px; font-weight:800; color:var(--yam); font-family:var(--serif)">1</div><b style="color:var(--ink); display:block; margin:6px 0">Clear</b><div class="note">Reveals the industry &amp; what the firm strives to become</div></div>
+      <div class="card" style="text-align:center; padding:20px 14px"><div style="font-size:30px; font-weight:800; color:var(--yam); font-family:var(--serif)">2</div><b style="color:var(--ink); display:block; margin:6px 0">Futuristic</b><div class="note">Says what it'll become within ~five years</div></div>
+      <div class="card" style="text-align:center; padding:20px 14px"><div style="font-size:30px; font-weight:800; color:var(--yam); font-family:var(--serif)">3</div><b style="color:var(--ink); display:block; margin:6px 0">Concise</b><div class="note">One sentence in length</div></div>
+      <div class="card" style="text-align:center; padding:20px 14px"><div style="font-size:30px; font-weight:800; color:var(--yam); font-family:var(--serif)">4</div><b style="color:var(--ink); display:block; margin:6px 0">Unique</b><div class="note">Reveals the firm's competitive advantage</div></div>
+      <div class="card" style="text-align:center; padding:20px 14px"><div style="font-size:30px; font-weight:800; color:var(--yam); font-family:var(--serif)">5</div><b style="color:var(--ink); display:block; margin:6px 0">Inspiring</b><div class="note">Motivates readers to support the firm</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · EXEMPLARY VISIONS -->
+<section class="slide anim" data-title="Exemplary Visions">
+  <div class="kicker">Vision · Table 2-1 <span class="lo">· these score 5/5</span></div>
+  <h2 class="head">Six visions that pass the test</h2>
+  <div class="body-wrap">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:13px; flex:1; align-content:center">
+      <div class="exq" style="font-size:16px"><span class="co">Harley-Davidson · 11 words</span>To fulfill dreams through the experiences of motorcycling, for all time.</div>
+      <div class="exq" style="font-size:16px"><span class="co">Starbucks</span>To be the premier purveyor of the finest coffee in the world, keeping our uncompromising principles as we grow.</div>
+      <div class="exq" style="font-size:16px"><span class="co">IBM</span>To be the world's most successful IT company, helping customers apply technology to solve their problems.</div>
+      <div class="exq" style="font-size:16px"><span class="co">Hilton Worldwide</span>To fill the earth with the light and warmth of hospitality — every hotel, every guest, for all time.</div>
+      <div class="exq" style="font-size:16px"><span class="co">Kellogg</span>To enrich and delight the world through foods and brands that matter, today and tomorrow.</div>
+      <div class="exq" style="font-size:16px"><span class="co">Dr Pepper Snapple</span>To be the best beverage business globally — brands synonymous with refreshment, fun &amp; flavor.</div>
+    </div>
+    <p class="note mt12" style="text-align:center">Notice Harley-Davidson hits all five criteria in just <b style="color:var(--yam-deep)">11 words</b>. Concise ≠ shallow.</p>
+  </div>
+</section>
+
+<!-- 15 · NONEXEMPLARY VISIONS -->
+<section class="slide anim" data-title="Visions That Miss">
+  <div class="kicker">Vision · Table 2-2 <span class="lo">· what's missing</span></div>
+  <h2 class="head">…and four that <span class="accent">fall short</span></h2>
+  <div class="body-wrap">
+    <table class="tbl" style="margin-top:6px">
+      <thead><tr><th style="width:18%">Company</th><th style="width:46%">Statement (paraphrased)</th><th>Missing traits</th></tr></thead>
+      <tbody>
+        <tr><td><b>Avon</b></td><td>To be the company that best understands &amp; satisfies the needs of women globally.</td><td><span class="tag-no">Clear</span> <span class="tag-no">Futuristic</span> <span class="tag-no">Unique</span></td></tr>
+        <tr><td><b>Charles Schwab</b></td><td>To help investors help themselves.</td><td><span class="tag-no">Futuristic</span> <span class="tag-no">Unique</span> <span class="tag-no">Inspiring</span></td></tr>
+        <tr><td><b>Instagram</b></td><td>To capture and share the world's moments.</td><td><span class="tag-no">Clear</span> <span class="tag-no">Futuristic</span> <span class="tag-no">Unique</span> <span class="tag-no">Inspiring</span></td></tr>
+        <tr><td><b>Zappos</b></td><td>To deliver happiness to customers, employees &amp; vendors.</td><td><span class="tag-no">Clear</span> <span class="tag-no">Futuristic</span> <span class="tag-no">Unique</span> <span class="tag-no">Inspiring</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note mt12">The pattern: most weak visions forget to be <b style="color:var(--yam-deep)">futuristic</b> and to reveal a <b style="color:var(--yam-deep)">competitive advantage</b>. Try the tool next →</p>
+  </div>
+</section>
+
+<!-- 16 · TOOL: VISION 5/5 TESTER -->
+<section class="slide anim" data-title="Tool · Vision 5/5 Tester">
+  <div class="kicker">Interactive tool 03 <span class="lo">· score a vision</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">Vision Statement 5-out-of-5 Tester</div><div class="tbadge">Score it</div></div>
+    <div class="tool-body">
+      <div class="tool-hint">👆 Pick an example (or type your own), read it, then tap each trait it meets. The dial scores it <b>0–5</b>. For examples you can reveal the textbook's verdict to check yourself.</div>
+      <div class="two-col wide-left" style="gap:24px">
+        <div>
+          <label class="fld">Load an example</label>
+          <div class="chips" id="vt-examples" style="margin-bottom:12px"></div>
+          <textarea id="vt-input" rows="3" style="font-family:var(--serif); font-style:italic">To fulfill dreams through the experiences of motorcycling, for all time.</textarea>
+          <label class="fld mt12">Tap each trait this statement meets</label>
+          <div class="optrow" id="vt-opts"></div>
+        </div>
+        <div style="display:flex; flex-direction:column">
+          <div class="card" style="text-align:center; padding:18px">
+            <div class="dial" style="justify-content:center">
+              <svg width="120" height="120" viewBox="0 0 120 120">
+                <circle class="ring-bg" cx="60" cy="60" r="44"/>
+                <circle class="ring-fg" id="vt-ring" cx="60" cy="60" r="44" transform="rotate(-90 60 60)" stroke-dasharray="276.46" stroke-dashoffset="276.46"/>
+                <text class="num" id="vt-score" x="60" y="58" text-anchor="middle">0</text>
+                <text class="den" x="60" y="78" text-anchor="middle">out of 5</text>
+              </svg>
+            </div>
+          </div>
+          <div class="card mt12" style="flex:1; display:flex; flex-direction:column; justify-content:center">
+            <div class="verdict" id="vt-verdict"><span class="v-title">Start tapping traits</span>Each trait you mark fills the dial. Five out of five means exemplary.</div>
+            <button class="btn sm dark mt12" id="vt-reveal" style="display:none">Reveal the textbook's verdict</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · MISSION STATEMENTS -->
+<section class="slide anim" data-title="Mission Statements">
+  <div class="kicker">Mission · LO 2-4 <span class="lo">· "What is our business?"</span></div>
+  <h2 class="head">Mission: the reason for being</h2>
+  <div class="two-col wide-left">
+    <div>
+      <p>Peter Drucker — "the father of modern management" — taught that asking <strong>"What is our business?"</strong> is the same as asking <strong>"What is our mission?"</strong> It's an enduring statement of purpose that sets one organization apart from all the rest.</p>
+      <div class="exq mt16"><span class="co">Drucker, paraphrased</span>"A lumber mill makes lumber; an airline carries passengers. But 'What is our business?' is almost always a difficult question — and answering it is the first responsibility of strategists."</div>
+    </div>
+    <div class="panel" style="display:flex; flex-direction:column; justify-content:center">
+      <h3 class="sub">A clear mission lets you…</h3>
+      <ul class="feat">
+        <li><span class="ic">→</span><div>Set <b>objectives</b> effectively</div></li>
+        <li><span class="ic">→</span><div>Formulate <b>strategies</b></div></li>
+        <li><span class="ic">→</span><div>Allocate <b>resources</b></div></li>
+        <li><span class="ic">→</span><div>Organize work around a <b>common purpose</b></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 18 · MANY NAMES -->
+<section class="slide anim" data-title="Many Names">
+  <div class="kicker">Mission <span class="lo">· same idea, many labels</span></div>
+  <h2 class="head">A mission goes by many names</h2>
+  <div class="body-wrap">
+    <p class="lead" style="margin-bottom:20px">Spot a mission statement and you might see it called any of these — all answer the same question: who are we, and who do we serve?</p>
+    <div class="chips" style="gap:12px">
+      <span class="chip" style="font-size:17px; padding:11px 20px">Creed statement</span>
+      <span class="chip" style="font-size:17px; padding:11px 20px">Statement of purpose</span>
+      <span class="chip" style="font-size:17px; padding:11px 20px">Statement of philosophy</span>
+      <span class="chip" style="font-size:17px; padding:11px 20px">Statement of beliefs</span>
+      <span class="chip" style="font-size:17px; padding:11px 20px">Statement of business principles</span>
+      <span class="chip" style="font-size:17px; padding:11px 20px">"Defining our business"</span>
+    </div>
+    <div class="panel-yam mt20" style="padding:18px 22px"><p style="color:#FBE6D2; font-size:17px">Whatever you call it, a mission reveals <b style="color:#fff">what an organization wants to be and who it wants to serve.</b> Every organization has one — even if no one's written it down yet.</p></div>
+  </div>
+</section>
+
+<!-- 19 · BROAD IN SCOPE -->
+<section class="slide anim" data-title="Broad in Scope">
+  <div class="kicker">Mission · LO 2-5 <span class="lo">· a declaration of attitude</span></div>
+  <h2 class="head">Why a mission must be <span class="accent">broad</span></h2>
+  <div class="two-col">
+    <div>
+      <h3 class="sub">Reason 1 · room to grow</h3>
+      <p>A broad statement lets a firm consider many feasible strategies without stifling creativity. Too specific, and you cut off future paths.</p>
+      <h3 class="sub mt16">Reason 2 · reconcile stakeholders</h3>
+      <p>A mission must appeal to employees, owners, customers, suppliers, communities, governments &amp; more — whose interests often conflict. So it must be <strong>reconciliatory</strong>.</p>
+    </div>
+    <div class="panel-ink" style="display:flex; flex-direction:column; justify-content:center">
+      <div class="serif" style="font-size:21px; line-height:1.4; color:#FBF1E2; font-style:italic">"Mission statements provide motivation, direction, an image, a tone, and a philosophy — not concrete ends."</div>
+      <div style="margin-top:12px; font-size:13px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--yam-bright)">George Steiner</div>
+      <div class="divider" style="background:rgba(244,232,216,.18); margin:18px 0"></div>
+      <p style="color:#D8C3A8; font-size:15px">But beware: a statement so broad it excludes <b style="color:#fff">no</b> strategy is useless. Apple's mission shouldn't open the door to pesticides.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 20 · 10 CHARACTERISTICS -->
+<section class="slide anim" data-title="10 Mission Traits">
+  <div class="kicker">Mission · Table 2-3 <span class="lo">· the 10 characteristics</span></div>
+  <h2 class="head">10 marks of an effective mission</h2>
+  <div class="body-wrap">
+    <div class="obj-grid" style="align-content:center; gap:11px 30px">
+      <div class="obj"><div class="n" style="font-size:24px; width:38px">1</div><div class="t" style="padding-top:2px; font-size:15.5px">Broad — no money, numbers, ratios, or objectives</div></div>
+      <div class="obj"><div class="n" style="font-size:24px; width:38px">2</div><div class="t" style="padding-top:2px; font-size:15.5px">Concise — under ~100 words</div></div>
+      <div class="obj"><div class="n" style="font-size:24px; width:38px">3</div><div class="t" style="padding-top:2px; font-size:15.5px">Inspiring</div></div>
+      <div class="obj"><div class="n" style="font-size:24px; width:38px">4</div><div class="t" style="padding-top:2px; font-size:15.5px">Identifies the <b>utility</b> of the firm's products</div></div>
+      <div class="obj"><div class="n" style="font-size:24px; width:38px">5</div><div class="t" style="padding-top:2px; font-size:15.5px">Shows the firm is <b>socially</b> responsible</div></div>
+      <div class="obj"><div class="n" style="font-size:24px; width:38px">6</div><div class="t" style="padding-top:2px; font-size:15.5px">Shows the firm is <b>environmentally</b> responsible</div></div>
+      <div class="obj"><div class="n" style="font-size:24px; width:38px">7</div><div class="t" style="padding-top:2px; font-size:15.5px">Includes the <b>nine components</b></div></div>
+      <div class="obj"><div class="n" style="font-size:24px; width:38px">8</div><div class="t" style="padding-top:2px; font-size:15.5px">Reconciliatory — resolves divergent views</div></div>
+      <div class="obj"><div class="n" style="font-size:24px; width:38px">9</div><div class="t" style="padding-top:2px; font-size:15.5px">Enduring, but never cast in stone</div></div>
+      <div class="obj"><div class="n" style="font-size:24px; width:38px">10</div><div class="t" style="padding-top:2px; font-size:15.5px">Attracts customers — written from their view</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 · UTILITY TEST -->
+<section class="slide slide--quote anim" data-title="The Utility Test">
+  <div class="stamp" style="position:absolute; top:34px; left:72px; right:auto">Mission · sell the benefit, not the thing</div>
+  <div class="bigquote" style="font-size:34px; max-width:30ch"><span class="mark">"</span>Do not offer me shoes. Offer me comfort for my feet and the pleasure of walking. Do not offer me a house. Offer me security, comfort, and a place that is clean and happy.</div>
+  <div class="quote-by">The utility test<span>Great missions identify the <b>value</b> a product gives the customer — Verizon sells communication, not telephones; Universal sells entertainment, not movies.</span></div>
+</section>
+
+<!-- 22 · THE 9 COMPONENTS -->
+<section class="slide anim" data-title="The 9 Components">
+  <div class="kicker">Mission · LO 2-6 <span class="lo">· the nine components</span></div>
+  <h2 class="head">The 9 components of a mission</h2>
+  <div class="body-wrap">
+    <p class="lead" style="margin-bottom:16px">An exemplary mission answers nine questions — and writes every one from the <strong>customer's</strong> perspective.</p>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; flex:1; align-content:center">
+      <div class="card" style="padding:14px 16px; border-left:4px solid var(--c1)"><b style="color:var(--ink)">1 · Customers</b><div class="note" style="margin-top:2px">Who do we serve?</div></div>
+      <div class="card" style="padding:14px 16px; border-left:4px solid var(--c2)"><b style="color:var(--ink)">2 · Products/Services</b><div class="note" style="margin-top:2px">What do we offer?</div></div>
+      <div class="card" style="padding:14px 16px; border-left:4px solid var(--c3)"><b style="color:var(--ink)">3 · Markets</b><div class="note" style="margin-top:2px">Where do we compete?</div></div>
+      <div class="card" style="padding:14px 16px; border-left:4px solid var(--c4)"><b style="color:var(--ink)">4 · Technology</b><div class="note" style="margin-top:2px">Are we current?</div></div>
+      <div class="card" style="padding:14px 16px; border-left:4px solid var(--c5)"><b style="color:var(--ink)">5 · Survival/Growth</b><div class="note" style="margin-top:2px">Committed to soundness?</div></div>
+      <div class="card" style="padding:14px 16px; border-left:4px solid var(--c6)"><b style="color:var(--ink)">6 · Philosophy</b><div class="note" style="margin-top:2px">What do we believe?</div></div>
+      <div class="card" style="padding:14px 16px; border-left:4px solid var(--c7)"><b style="color:var(--ink)">7 · Distinctive competence</b><div class="note" style="margin-top:2px">Our edge?</div></div>
+      <div class="card" style="padding:14px 16px; border-left:4px solid var(--c8)"><b style="color:var(--ink)">8 · Public image</b><div class="note" style="margin-top:2px">Socially responsive?</div></div>
+      <div class="card" style="padding:14px 16px; border-left:4px solid var(--c9)"><b style="color:var(--ink)">9 · Employees</b><div class="note" style="margin-top:2px">Are people valued?</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 · COMPONENTS EXPLAINED -->
+<section class="slide anim" data-title="Components, Closer">
+  <div class="kicker">Mission · the components, closer <span class="lo">· write from the customer's side</span></div>
+  <h2 class="head">More than a single word</h2>
+  <div class="two-col">
+    <div>
+      <p>A mission needs more than the word "customers." It must name the <strong>target group</strong>. The charter-boat firm doesn't say "anglers" — it says <strong>"outdoor enthusiasts."</strong></p>
+      <div class="panel mt16">
+        <h3 class="sub">Utility, not just product</h3>
+        <p style="font-size:16px">The boat company sells <b>"memories for a lifetime,"</b> appealing even to people who don't love to fish — revealing the <b>utility</b> of the service.</p>
+      </div>
+    </div>
+    <div class="panel-yam" style="display:flex; flex-direction:column; justify-content:center">
+      <div style="font-size:46px">⚓</div>
+      <h3 class="sub mt12" style="color:#fff">Distinctive competence wins</h3>
+      <p style="color:#FBE6D2; font-size:16.5px">"For customer enjoyment and safety, we provide the <b style="color:#fff">most experienced staff in the industry.</b>" That single line — the firm's edge — is the component the authors rank #1.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 24 · CHARTER BOAT -->
+<section class="slide anim" data-title="Charter Boat Example">
+  <div class="kicker">Mission · Table 2-4 <span class="lo">· all 9 components, 85 words</span></div>
+  <h2 class="head">A model mission, decoded</h2>
+  <div class="body-wrap">
+    <div class="card" style="padding:20px 24px">
+      <div class="segtext" style="font-size:18.5px; line-height:1.95; font-family:var(--serif)">
+        Our fleet of fast, clean deep-sea fishing boats <b style="color:var(--c2)">(2)</b> offers outdoor enthusiasts <b style="color:var(--c1)">(1)</b> an exciting adventure off the coast of North Carolina <b style="color:var(--c3)">(3)</b>. Using the latest safety and fish-finding equipment <b style="color:var(--c4)">(4)</b> and emission-friendly engines <b style="color:var(--c8)">(8)</b>, our friendly captain and first mate are the most experienced in the industry <b style="color:var(--c7)">(7)</b>. Ensuring customers "catch rather than just fish," our staff <b style="color:var(--c9)">(9)</b> follows the Golden Rule <b style="color:var(--c6)">(6)</b> and creates lifelong memories — all while charging the lowest possible prices to foster repeat customers <b style="color:var(--c5)">(5)</b>.
+      </div>
+    </div>
+    <div class="legend mt16" style="justify-content:center">
+      <span class="lchip lit" style="background:var(--c1)"><span class="dot"></span>1 Customers</span>
+      <span class="lchip lit" style="background:var(--c2)"><span class="dot"></span>2 Products</span>
+      <span class="lchip lit" style="background:var(--c3)"><span class="dot"></span>3 Markets</span>
+      <span class="lchip lit" style="background:var(--c4)"><span class="dot"></span>4 Technology</span>
+      <span class="lchip lit" style="background:var(--c5)"><span class="dot"></span>5 Survival</span>
+      <span class="lchip lit" style="background:var(--c6)"><span class="dot"></span>6 Philosophy</span>
+      <span class="lchip lit" style="background:var(--c7)"><span class="dot"></span>7 Competence</span>
+      <span class="lchip lit" style="background:var(--c8)"><span class="dot"></span>8 Image</span>
+      <span class="lchip lit" style="background:var(--c9)"><span class="dot"></span>9 Employees</span>
+    </div>
+  </div>
+</section>
+
+<!-- 25 · TOOL: MISSION ANALYZER -->
+<section class="slide anim" data-title="Tool · Mission Analyzer">
+  <div class="kicker">Interactive tool 04 <span class="lo">· find the 9 components</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">Mission Component X-Ray</div><div class="tbadge">Spot &amp; check</div></div>
+    <div class="tool-body">
+      <div class="tool-hint">👆 Pick a real mission, tap the components you think it contains, then hit <b>Reveal</b> to color-code the answer and score your read.</div>
+      <div class="two-col" style="gap:22px">
+        <div>
+          <label class="fld">Choose a mission to analyze</label>
+          <select id="ma-pick" style="margin-bottom:12px">
+            <option value="charter">Charter Boat Co. — the textbook model</option>
+            <option value="hershey">Hershey — the real (weak) statement</option>
+            <option value="ups">UPS — revised</option>
+            <option value="crocs">Crocs — revised</option>
+            <option value="scsu">SCSU — Naomie's new mission</option>
+          </select>
+          <div class="card" id="ma-stmt" style="font-family:var(--serif); font-size:16.5px; line-height:1.7; min-height:120px; padding:16px 18px"></div>
+          <div class="legend mt12" id="ma-legend" style="display:none"></div>
+        </div>
+        <div style="display:flex; flex-direction:column">
+          <label class="fld">Which components are present?</label>
+          <div id="ma-opts" style="display:grid; grid-template-columns:1fr 1fr; gap:7px"></div>
+          <div class="row mt12"><button class="btn sm" id="ma-reveal">Reveal answer</button><button class="btn ghost sm" id="ma-reset">Reset</button></div>
+          <div class="card mt12" id="ma-result" style="display:none; text-align:center; padding:14px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 26 · TOOL: MISSION BUILDER -->
+<section class="slide anim" data-title="Tool · Mission Builder">
+  <div class="kicker">Interactive tool 05 <span class="lo">· write one yourself</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">Mission Statement Builder</div><div class="tbadge">Fill the blanks</div></div>
+    <div class="tool-body">
+      <div class="tool-hint">👆 Fill in any boxes — the mission assembles itself below, counting your words and tracking how many of the nine components you've covered. Load the example to see a finished one.</div>
+      <div class="build-grid" id="mb-grid"></div>
+      <div class="two-col wide-left mt16" style="gap:18px">
+        <div>
+          <label class="fld">Your assembled mission</label>
+          <div class="assembled" id="mb-out"><span class="ph">Start typing above to build your statement…</span></div>
+        </div>
+        <div>
+          <label class="fld">Live diagnostics</label>
+          <div class="card" style="padding:15px 17px">
+            <div class="row" style="justify-content:space-between"><span class="note">Word count <b style="color:var(--ink)">(target &lt; 100)</b></span><b id="mb-words" style="font-size:18px; color:var(--ink)">0</b></div>
+            <div class="meter" id="mb-wmeter"><div class="fill"></div></div>
+            <div class="row mt12" style="justify-content:space-between"><span class="note">Components covered</span><b id="mb-comp" style="font-size:18px; color:var(--ink)">0 / 9</b></div>
+            <div class="meter green" id="mb-cmeter"><div class="fill"></div></div>
+            <div class="row mt12"><button class="btn ghost sm" id="mb-example">Load example</button><button class="btn ghost sm" id="mb-clear">Clear</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 27 · WHICH MATTER MOST -->
+<section class="slide anim" data-title="Which Matter Most">
+  <div class="kicker">Mission <span class="lo">· the authors' ranking</span></div>
+  <h2 class="head">Not all components are equal</h2>
+  <div class="two-col wide-right">
+    <div>
+      <p>All nine matter — but the authors single out three as most important. Lead with these when you write.</p>
+      <div class="mt16" style="display:flex; flex-direction:column; gap:11px">
+        <div class="card" style="padding:14px 18px; border-left:5px solid var(--yam); display:flex; align-items:center; gap:14px"><div style="font-size:30px; font-weight:800; color:var(--yam); font-family:var(--serif)">1</div><div><b style="color:var(--ink)">Distinctive competence</b><div class="note">Your competitive advantage — the edge</div></div></div>
+        <div class="card" style="padding:14px 18px; border-left:5px solid var(--amber); display:flex; align-items:center; gap:14px"><div style="font-size:30px; font-weight:800; color:var(--amber); font-family:var(--serif)">2</div><div><b style="color:var(--ink)">Customers</b><div class="note">Named target groups, not just "customers"</div></div></div>
+        <div class="card" style="padding:14px 18px; border-left:5px solid var(--ink); display:flex; align-items:center; gap:14px"><div style="font-size:30px; font-weight:800; color:var(--ink); font-family:var(--serif)">3</div><div><b style="color:var(--ink)">Philosophy</b><div class="note">Beliefs, values &amp; ethical priorities</div></div></div>
+      </div>
+    </div>
+    <div class="panel-ink" style="display:flex; flex-direction:column; justify-content:center">
+      <div style="font-size:52px">🏆</div>
+      <h3 class="sub subdark mt12">The 4% rule</h3>
+      <p style="color:#D8C3A8; font-size:16px">For the survival/growth/profit component, shareholders of public firms typically expect at least <b style="color:#fff">4% annual revenue growth</b> — otherwise they could just put their money in the market.</p>
+      <div class="divider" style="background:rgba(244,232,216,.18); margin:16px 0"></div>
+      <p style="color:#D8C3A8; font-size:15px">Test yourself on the full ranking with the next tool — Exercise 2F, made interactive.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 28 · TOOL: RANKING CHALLENGE -->
+<section class="slide anim" data-title="Tool · Ranking Challenge">
+  <div class="kicker">Interactive tool 06 <span class="lo">· Exercise 2F</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">Component Ranking Challenge</div><div class="tbadge">Rank &amp; compare</div></div>
+    <div class="tool-body">
+      <div class="tool-hint">👆 Use the ▲ ▼ arrows to order the nine components from most to least important. Then <b>reveal the experts</b> to see how many of the top three you nailed.</div>
+      <div class="two-col" style="gap:22px">
+        <div>
+          <label class="fld">Drag-free ranking — most important at the top</label>
+          <div class="ranklist" id="rk-list"></div>
+        </div>
+        <div style="display:flex; flex-direction:column">
+          <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:center; text-align:center; padding:20px">
+            <div style="font-size:46px" id="rk-emoji">🤔</div>
+            <div class="verdict mt12" id="rk-result"><span class="v-title">Set your order, then reveal</span>The authors rank <b>distinctive competence</b> first, then <b>customers</b>, then <b>philosophy</b> — with all nine mattering.</div>
+            <button class="btn dark mt16" id="rk-reveal">Reveal the expert ranking</button>
+            <button class="btn ghost sm mt8" id="rk-shuffle" style="display:none">Shuffle &amp; try again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 29 · VISION VS MISSION -->
+<section class="slide anim" data-title="Vision vs Mission">
+  <div class="kicker">Compare &amp; contrast <span class="lo">· two different jobs</span></div>
+  <h2 class="head">Vision vs. mission, side by side</h2>
+  <div class="body-wrap">
+    <table class="tbl" style="margin-top:6px">
+      <thead><tr><th style="width:26%"></th><th style="width:37%; background:var(--yam)">🔭 Vision</th><th style="width:37%; background:var(--ink)">🎯 Mission</th></tr></thead>
+      <tbody>
+        <tr><td><b>Core question</b></td><td>What do we want to <b>become</b>?</td><td>What is our <b>business</b>?</td></tr>
+        <tr><td><b>Time horizon</b></td><td>The future — "the dreaming piece"</td><td>The present — "the doing piece"</td></tr>
+        <tr><td><b>Length</b></td><td>One sentence, ideally</td><td>Under ~100 words</td></tr>
+        <tr><td><b>Order</b></td><td>Established <b>first</b></td><td>Built on the vision</td></tr>
+        <tr><td><b>Yardstick</b></td><td>The 5-out-of-5 test</td><td>10 characteristics + 9 components</td></tr>
+      </tbody>
+    </table>
+    <p class="note mt12" style="text-align:center">Both are <b style="color:var(--yam-deep)">enduring but never cast in stone</b> — the feedback loop means either can change when conditions do.</p>
+  </div>
+</section>
+
+<!-- 30 · TOOL: SORTING GAME -->
+<section class="slide anim" data-title="Tool · Sorting Game">
+  <div class="kicker">Interactive tool 07 <span class="lo">· vision, mission or values?</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">Vision · Mission · Values — Sorting Game</div><div class="tbadge">Quick quiz</div></div>
+    <div class="tool-body" style="justify-content:center">
+      <div class="scorebar" style="justify-content:center">
+        <span class="sc">Question <b id="sg-qnum">1</b> / <span id="sg-total">12</span></span>
+        <span class="sc">Score <b id="sg-score">0</b></span>
+      </div>
+      <div class="mcq" style="max-width:760px; margin:0 auto; width:100%">
+        <div class="q" id="sg-q" style="text-align:center">Loading…</div>
+        <div class="mc-opts" style="grid-template-columns:1fr 1fr 1fr">
+          <button class="mc-opt" data-sg="vision" style="text-align:center">🔭 Vision</button>
+          <button class="mc-opt" data-sg="mission" style="text-align:center">🎯 Mission</button>
+          <button class="mc-opt" data-sg="values" style="text-align:center">★ Core values</button>
+        </div>
+        <div class="feedline" id="sg-feed" style="text-align:center"></div>
+        <div class="center" style="margin-top:6px"><button class="btn sm" id="sg-next" style="display:none">Next →</button><button class="btn dark sm" id="sg-restart" style="display:none">Play again</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 31 · BENEFITS -->
+<section class="slide anim" data-title="Benefits">
+  <div class="kicker">Mission · LO 2-7 <span class="lo">· the payoff</span></div>
+  <h2 class="head">Why bother? The <span class="accent">payoff</span></h2>
+  <div class="two-col wide-left">
+    <div>
+      <p>A meta-analysis of 20 years of research found a <strong>positive relationship between mission statements and financial performance</strong>. King &amp; Cleland point to four concrete benefits of putting it in writing.</p>
+      <ul class="feat mt16">
+        <li><span class="ic">1</span><div>Everyone understands the firm's <b>purpose</b></div></li>
+        <li><span class="ic">2</span><div>A basis for <b>prioritizing</b> internal &amp; external factors</div></li>
+        <li><span class="ic">3</span><div>A basis for <b>allocating resources</b></div></li>
+        <li><span class="ic">4</span><div>A way to <b>organize work</b> around a common purpose</div></li>
+      </ul>
+    </div>
+    <div class="panel-yam" style="display:flex; flex-direction:column; justify-content:center">
+      <div class="stat" style="background:rgba(255,255,255,.14); border:none; color:#fff"><div class="big" style="color:#fff">20 yrs</div><div class="lbl" style="color:#FBE6D2">of research → a positive link to financial performance</div></div>
+      <p class="mt16" style="color:#FBE6D2; font-size:16px">Developing the statement also surfaces and resolves <b style="color:#fff">divergent views</b> among managers before they become costly conflicts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 32 · 10 BENEFITS -->
+<section class="slide anim" data-title="10 Benefits">
+  <div class="kicker">Benefits · Table 2-5 <span class="lo">· clear vision &amp; mission</span></div>
+  <h2 class="head">10 benefits of clear statements</h2>
+  <div class="body-wrap">
+    <div class="obj-grid" style="align-content:center; gap:10px 30px">
+      <div class="obj"><div class="n" style="font-size:22px; width:36px">1</div><div class="t" style="padding-top:2px; font-size:15px">Clarity of purpose for all</div></div>
+      <div class="obj"><div class="n" style="font-size:22px; width:36px">2</div><div class="t" style="padding-top:2px; font-size:15px">A base for every planning activity</div></div>
+      <div class="obj"><div class="n" style="font-size:22px; width:36px">3</div><div class="t" style="padding-top:2px; font-size:15px">Provides direction</div></div>
+      <div class="obj"><div class="n" style="font-size:22px; width:36px">4</div><div class="t" style="padding-top:2px; font-size:15px">A focal point for stakeholders</div></div>
+      <div class="obj"><div class="n" style="font-size:22px; width:36px">5</div><div class="t" style="padding-top:2px; font-size:15px">Resolves divergent views</div></div>
+      <div class="obj"><div class="n" style="font-size:22px; width:36px">6</div><div class="t" style="padding-top:2px; font-size:15px">Builds shared expectations</div></div>
+      <div class="obj"><div class="n" style="font-size:22px; width:36px">7</div><div class="t" style="padding-top:2px; font-size:15px">Projects worth &amp; intent</div></div>
+      <div class="obj"><div class="n" style="font-size:22px; width:36px">8</div><div class="t" style="padding-top:2px; font-size:15px">Signals an organized, motivated firm</div></div>
+      <div class="obj"><div class="n" style="font-size:22px; width:36px">9</div><div class="t" style="padding-top:2px; font-size:15px">Higher organizational performance</div></div>
+      <div class="obj"><div class="n" style="font-size:22px; width:36px">10</div><div class="t" style="padding-top:2px; font-size:15px">Synergy among managers &amp; employees</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 33 · DIVERGENT VIEWS -->
+<section class="slide anim" data-title="Resolving Disagreement">
+  <div class="kicker">Benefits <span class="lo">· a cautionary tale</span></div>
+  <h2 class="head">When leaders <span class="accent">never agree</span></h2>
+  <div class="two-col">
+    <div>
+      <p>Asking "What is our business?" can spark controversy — people who've worked together for years suddenly find they fundamentally disagree. That's healthy <strong>if it gets resolved</strong>.</p>
+      <div class="panel-ink mt16" style="padding:18px 22px"><p style="color:#D8C3A8; font-size:16px"><b style="color:#fff">W. T. Grant</b> never settled its identity. Executives split over whether to be like Kmart or J.C. Penney — so the firm tried to be both. That compromise was a huge strategic mistake, and the company disappeared.</p></div>
+    </div>
+    <div class="panel" style="display:flex; flex-direction:column; justify-content:center">
+      <div style="font-size:46px">⚠️</div>
+      <h3 class="sub mt12">Drucker's warning</h3>
+      <p style="font-size:16px">The best time to ask "What do we want to become?" is <b>when you're succeeding</b> — not when you're in trouble. "Success always obsoletes the very behavior that achieved it."</p>
+    </div>
+  </div>
+</section>
+
+<!-- 34 · THE PROCESS -->
+<section class="slide anim" data-title="The Process">
+  <div class="kicker">Process <span class="lo">· how to develop statements</span></div>
+  <h2 class="head">How statements get written</h2>
+  <div class="body-wrap">
+    <p class="lead" style="margin-bottom:18px">Involvement breeds commitment. A widely used five-step process:</p>
+    <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:12px; flex:1; align-content:center">
+      <div class="card" style="text-align:center; padding:18px 12px"><div style="font-size:26px">📖</div><b style="color:var(--ink); display:block; margin:8px 0 4px; font-size:15px">Read</b><div class="note">Managers study background articles</div></div>
+      <div class="card" style="text-align:center; padding:18px 12px"><div style="font-size:26px">✍️</div><b style="color:var(--ink); display:block; margin:8px 0 4px; font-size:15px">Draft solo</b><div class="note">Each writes their own version</div></div>
+      <div class="card" style="text-align:center; padding:18px 12px"><div style="font-size:26px">🔀</div><b style="color:var(--ink); display:block; margin:8px 0 4px; font-size:15px">Merge</b><div class="note">A facilitator blends into one</div></div>
+      <div class="card" style="text-align:center; padding:18px 12px"><div style="font-size:26px">💬</div><b style="color:var(--ink); display:block; margin:8px 0 4px; font-size:15px">Revise</b><div class="note">Add, edit &amp; delete together</div></div>
+      <div class="card" style="text-align:center; padding:18px 12px"><div style="font-size:26px">🤝</div><b style="color:var(--ink); display:block; margin:8px 0 4px; font-size:15px">Commit</b><div class="note">Shared ownership → emotional bond</div></div>
+    </div>
+    <p class="note mt12" style="text-align:center">Some firms bring in an <b style="color:var(--yam-deep)">outside facilitator</b> — an unbiased expert can run the process better than an internal committee.</p>
+  </div>
+</section>
+
+<!-- 35 · HERSHEY CRITIQUED -->
+<section class="slide anim" data-title="Hershey Critiqued">
+  <div class="kicker">Evaluate &amp; write · LO 2-8 · Table 2-6 <span class="lo">· too brief, too vague</span></div>
+  <h2 class="head">Critique in action: <span class="accent">Hershey</span></h2>
+  <div class="two-col">
+    <div>
+      <h3 class="sub">The real statement — 12 words</h3>
+      <div class="exq" style="font-size:17px">"We bring sweet moments of Hershey happiness to the world every day."</div>
+      <p class="note mt12">Has only <b style="color:var(--yam-deep)">3 of 9</b> components: products (2), markets (3), philosophy (6).</p>
+      <div class="legend mt12">
+        <span class="lchip" style="background:var(--c1)">1 Customers ✗</span><span class="lchip" style="background:var(--c4)">4 Tech ✗</span><span class="lchip" style="background:var(--c5)">5 Survival ✗</span><span class="lchip" style="background:var(--c7)">7 Competence ✗</span><span class="lchip" style="background:var(--c8)">8 Image ✗</span><span class="lchip" style="background:var(--c9)">9 Employees ✗</span>
+      </div>
+    </div>
+    <div class="panel-yam" style="display:flex; flex-direction:column; justify-content:center">
+      <h3 class="sub" style="color:#fff">The proposed fix — 73 words, all 9</h3>
+      <p style="color:#FBE6D2; font-size:14.5px; line-height:1.55">"We serve consumers of all ages <b style="color:#fff">(1)</b> with high-quality chocolate, candy &amp; snacks <b style="color:#fff">(2)</b> globally <b style="color:#fff">(3)</b>. We grow our offerings <b style="color:#fff">(5)</b> using robotics &amp; analytics <b style="color:#fff">(4)</b>, supporting our communities <b style="color:#fff">(8)</b>, especially the Milton Hershey School <b style="color:#fff">(6)</b>. Through friendly, well-trained employees <b style="color:#fff">(9)</b>, we provide the best chocolate anywhere, wrapped in Hershey Happiness <b style="color:#fff">(7)</b>."</p>
+    </div>
+  </div>
+</section>
+
+<!-- 36 · FOUR REVISED -->
+<section class="slide anim" data-title="Four Revised Missions">
+  <div class="kicker">Evaluate &amp; write · Table 2-7 <span class="lo">· all 9 components, customer-first</span></div>
+  <h2 class="head">Four missions, rebuilt right</h2>
+  <div class="body-wrap">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:13px; flex:1; align-content:center">
+      <div class="exq" style="font-size:14.5px"><span class="co">Rite Aid · 88 words</span>The best drugstore experience for all ages — a state-of-the-art system warns pharmacists of drug interactions, with wellness programs &amp; a GNC alliance. We treat customers like family.</div>
+      <div class="exq" style="font-size:14.5px"><span class="co">Best Buy · 72 words</span>The latest high-tech products at the lowest retail prices across North America &amp; China — knowledgeable staff, analytics-driven, "good ethics is good business," a profit for shareholders &amp; a good citizen.</div>
+      <div class="exq" style="font-size:14.5px"><span class="co">UPS · 68 words</span>The most timely, dependable parcel &amp; freight service in the world — latest tracking tech, profitable growth, promote from within, balancing customers, employees, shareholders &amp; communities.</div>
+      <div class="exq" style="font-size:14.5px"><span class="co">Crocs · 85 words</span>Profound comfort, fun &amp; innovation for men, women &amp; children via Croslite technology — expanding worldwide, saving costs, package-less &amp; eco-friendly, caring for employees &amp; shareholders.</div>
+    </div>
+    <p class="note mt12" style="text-align:center">Each names its <b style="color:var(--yam-deep)">utility</b> — Crocs sells "lasting comfort all day," UPS sells "dependable, accurate delivery times."</p>
+  </div>
+</section>
+
+<!-- 37 · TOOL: GRADER -->
+<section class="slide anim" data-title="Tool · Mission Grader">
+  <div class="kicker">Interactive tool 08 <span class="lo">· auto report card</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">Mission Statement Grader</div><div class="tbadge">Paste &amp; grade</div></div>
+    <div class="tool-body">
+      <div class="tool-hint">👆 Paste any mission statement. The grader auto-checks the <b>rules</b> (length, no numbers), you tick which of the nine components it covers, and it issues a report card.</div>
+      <div class="two-col" style="gap:22px">
+        <div>
+          <label class="fld">Paste a mission statement</label>
+          <textarea id="gr-input" rows="4" placeholder="Paste or type a mission statement here…">We strive to be the most timely and dependable parcel and freight delivery service in the world. By implementing the latest tracking technology, we profitably grow by offering individuals and businesses accurate delivery times, promoting from within to improve morale, and responsibly balancing the needs of our customers, employees, shareholders and communities.</textarea>
+          <label class="fld mt12">Tick the components you can find</label>
+          <div id="gr-opts" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px"></div>
+          <button class="btn mt12" id="gr-grade">Grade it →</button>
+        </div>
+        <div style="display:flex; flex-direction:column">
+          <label class="fld">Report card</label>
+          <div class="card" style="flex:1; display:flex; flex-direction:column; gap:10px; padding:16px 18px">
+            <div class="row" style="justify-content:space-between; align-items:center">
+              <div class="gradebadge" id="gr-grade-badge"><div class="g">—</div><div class="gl">grade</div></div>
+              <div class="verdict" id="gr-summary" style="flex:1; padding-left:16px"><span class="v-title">Awaiting input</span>Paste a statement and press Grade.</div>
+            </div>
+            <div class="report" id="gr-report"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 38 · TOOL: COMPANY MATCH -->
+<section class="slide anim" data-title="Tool · Company Match">
+  <div class="kicker">Interactive tool 09 <span class="lo">· whose statement is this?</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">Whose Statement Is It? — Match Game</div><div class="tbadge">Guess the firm</div></div>
+    <div class="tool-body" style="justify-content:center">
+      <div class="scorebar" style="justify-content:center">
+        <span class="sc">Round <b id="cm-qnum">1</b> / <span id="cm-total">8</span></span>
+        <span class="sc">Score <b id="cm-score">0</b></span>
+      </div>
+      <div class="mcq" style="max-width:780px; margin:0 auto; width:100%">
+        <div class="q" id="cm-q">Loading…</div>
+        <div class="mc-opts" id="cm-opts"></div>
+        <div class="feedline" id="cm-feed" style="text-align:center"></div>
+        <div class="center" style="margin-top:6px"><button class="btn sm" id="cm-next" style="display:none">Next →</button><button class="btn dark sm" id="cm-restart" style="display:none">Play again</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 39 · FEDEX -->
+<section class="slide anim" data-title="Case · FedEx">
+  <div class="kicker">Exemplary strategist <span class="lo">· "Our mission is fast delivery"</span></div>
+  <h2 class="head"><span class="accent">Frederick Smith</span> &amp; the FedEx vision</h2>
+  <div class="two-col wide-right">
+    <div>
+      <p>Founded in 1973, FedEx is one of the few Fortune 500 firms still led by its founder. Smith's vision — to deliver time-sensitive mail faster than the Postal Service — revolutionized transportation.</p>
+      <div class="exq mt16" style="font-size:15.5px"><span class="co">Smith's secret</span>"Having an effective strategy and everyone understanding what the strategy is."</div>
+    </div>
+    <div class="stat-row" style="grid-template-columns:1fr 1fr">
+      <div class="stat"><div class="big">$1B</div><div class="lbl">First U.S. firm to earn this in its first 10 years — no mergers</div></div>
+      <div class="stat"><div class="big">$60B</div><div class="lbl">Global transportation, services &amp; logistics today</div></div>
+      <div class="stat"><div class="big">45+</div><div class="lbl">Years Smith led — vision barely changed</div></div>
+      <div class="stat"><div class="big">#1</div><div class="lbl">World's largest all-cargo air fleet (FedEx Express)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 40 · FACEBOOK -->
+<section class="slide anim" data-title="Case · Facebook">
+  <div class="kicker">Ethics Capsule 2 <span class="lo">· changing a mission</span></div>
+  <h2 class="head">When <span class="accent">Facebook</span> rewrote its mission</h2>
+  <div class="two-col">
+    <div>
+      <div class="cmp" style="grid-template-columns:1fr">
+        <div class="ccol"><div class="ccap old">Before</div><div class="cbody">"Making the world more open and connected."</div></div>
+        <div class="ccol mt12" style="margin-top:12px"><div class="ccap new">After (2017)</div><div class="cbody">"Give people the power to build community and bring the world closer together."</div></div>
+      </div>
+    </div>
+    <div class="panel" style="display:flex; flex-direction:column; justify-content:center">
+      <h3 class="sub">Why the change?</h3>
+      <p style="font-size:16px">Zuckerberg said giving people a voice "is not sufficient to make the world a better place." The new mission — focused on the <b>philosophy</b> component — drove the firm to double its safety &amp; security staff to <b>20,000</b> and remove harmful content.</p>
+      <div class="divider"></div>
+      <p class="note">A live example of the chapter's rule: missions are <b style="color:var(--yam-deep)">enduring but never cast in stone.</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- 41 · FORD -->
+<section class="slide anim" data-title="Case · Ford">
+  <div class="kicker">Mini-case · Ford Motor Company <span class="lo">· vision for the EV era</span></div>
+  <h2 class="head">Ford: a vision for the future</h2>
+  <div class="two-col">
+    <div>
+      <p>With EVs surging, Ford is rethinking its statements. The company imagines a day when you pull into any station and "gas up <b>or</b> plug in." Its survival may hinge on getting vision &amp; mission right.</p>
+      <div class="cmp mt16" style="grid-template-columns:1fr">
+        <div class="ccol"><div class="ccap old">Current vision</div><div class="cbody" style="font-size:14.5px">People working together as a lean, global enterprise to make lives better through automotive &amp; mobility leadership.</div></div>
+        <div class="ccol" style="margin-top:10px"><div class="ccap new">Proposed vision</div><div class="cbody" style="font-size:14.5px">To be the global automotive industry leader through innovations in transportation and service to customers, employees &amp; the environment.</div></div>
+      </div>
+    </div>
+    <div class="panel-ink" style="display:flex; flex-direction:column; justify-content:center">
+      <div style="font-size:46px">⚡</div>
+      <h3 class="sub subdark mt12">Your turn to judge</h3>
+      <p style="color:#D8C3A8; font-size:16px">Does either statement pass the 5-out-of-5 test? Try them in <b style="color:#fff">Tool 03</b>. Does the proposed mission hit all 9 components? Run it through <b style="color:#fff">Tool 08</b>. The chapter wants you to be prescriptive — focus on competitive advantage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 42 · SECTION: ASSIGNMENT 3 -->
+<section class="slide slide--section anim" data-title="Assignment 3" data-dark="1">
+  <div class="kicker">Part Two</div>
+  <div class="sec-num">A3</div>
+  <h2>Assignment 3 — St. Cloud State University</h2>
+  <div class="sec-sub">Putting the chapter to work: find SCSU's real vision &amp; mission, diagnose them with the 5-out-of-5 test and the nine components, then write improved versions.</div>
+</section>
+
+<!-- 43 · THE ASSIGNMENT -->
+<section class="slide anim" data-title="The Brief">
+  <div class="kicker">Assignment 3 <span class="lo">· the brief</span></div>
+  <h2 class="head">What we were asked to do</h2>
+  <div class="body-wrap">
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px; flex:1; align-content:center">
+      <div class="card" style="padding:20px 16px"><div style="font-size:28px; font-weight:800; color:var(--yam); font-family:var(--serif)">1</div><b style="color:var(--ink); display:block; margin:8px 0 4px">Find them</b><div class="note">Copy SCSU's current mission &amp; vision from the website</div></div>
+      <div class="card" style="padding:20px 16px"><div style="font-size:28px; font-weight:800; color:var(--yam); font-family:var(--serif)">2</div><b style="color:var(--ink); display:block; margin:8px 0 4px">Analyze the vision</b><div class="note">Test against the 5 vision characteristics</div></div>
+      <div class="card" style="padding:20px 16px"><div style="font-size:28px; font-weight:800; color:var(--yam); font-family:var(--serif)">3</div><b style="color:var(--ink); display:block; margin:8px 0 4px">Analyze the mission</b><div class="note">Check for all 9 components</div></div>
+      <div class="card" style="padding:20px 16px"><div style="font-size:28px; font-weight:800; color:var(--yam); font-family:var(--serif)">4</div><b style="color:var(--ink); display:block; margin:8px 0 4px">Rewrite both</b><div class="note">Improved statements using the guidelines</div></div>
+    </div>
+    <div class="panel-yam mt20" style="padding:16px 22px"><p style="color:#FBE6D2; font-size:16px">The chapter's advice for student case work: be <b style="color:#fff">prescriptive, forward-looking &amp; insightful</b> — frame every recommendation around how it helps the institution gain and sustain competitive advantage.</p></div>
+  </div>
+</section>
+
+<!-- 44 · SCSU CURRENT -->
+<section class="slide anim" data-title="SCSU Today">
+  <div class="kicker">Assignment 3 · Step 1 <span class="lo">· the statements today</span></div>
+  <h2 class="head">SCSU's statements today</h2>
+  <div class="two-col" style="align-content:center; align-items:center">
+    <div class="card" style="border-top:5px solid var(--yam)">
+      <h3 class="sub">🔭 Current vision</h3>
+      <div class="serif" style="font-size:20px; line-height:1.45; color:var(--ink); font-style:italic">"Through active discovery, applied knowledge and creative interaction, we positively transform our students and the communities where they live and work."</div>
+    </div>
+    <div class="card" style="border-top:5px solid var(--ink)">
+      <h3 class="sub">🎯 Current mission</h3>
+      <div class="serif" style="font-size:20px; line-height:1.45; color:var(--ink); font-style:italic">"We prepare our students for life, work and citizenship in the twenty-first century."</div>
+    </div>
+  </div>
+</section>
+
+<!-- 45 · ANALYZE VISION -->
+<section class="slide anim" data-title="Vision Diagnosis">
+  <div class="kicker">Assignment 3 · Step 2 <span class="lo">· the 5-out-of-5 test</span></div>
+  <h2 class="head">Diagnosing the vision: <span class="accent">4 / 5</span></h2>
+  <div class="two-col wide-left">
+    <div>
+      <div class="optrow">
+        <div class="opt on" style="cursor:default"><div class="box">✓</div><div class="lab">Clear<b>Names the education industry &amp; its goal — transform students &amp; communities</b></div></div>
+        <div class="opt" style="cursor:default; border-color:var(--bad); background:var(--bad-bg)"><div class="box" style="background:var(--bad); border-color:var(--bad)">✗</div><div class="lab">Futuristic<b>No timeframe — never says "within five years." This is the gap.</b></div></div>
+        <div class="opt on" style="cursor:default"><div class="box">✓</div><div class="lab">Concise<b>A single, memorable sentence</b></div></div>
+        <div class="opt on" style="cursor:default"><div class="box">✓</div><div class="lab">Unique<b>"Active discovery," "applied knowledge," "creative interaction"</b></div></div>
+        <div class="opt on" style="cursor:default"><div class="box">✓</div><div class="lab">Inspiring<b>A noble purpose of positive transformation</b></div></div>
+      </div>
+    </div>
+    <div class="panel-ink" style="display:flex; flex-direction:column; justify-content:center; text-align:center">
+      <div class="dial" style="justify-content:center">
+        <svg width="130" height="130" viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="44" style="stroke:rgba(244,232,216,.18)"/>
+          <circle class="ring-fg" cx="60" cy="60" r="44" transform="rotate(-90 60 60)" stroke-dasharray="276.46" stroke-dashoffset="55.3" style="stroke:var(--yam-bright)"/>
+          <text x="60" y="58" text-anchor="middle" style="font-size:34px; font-weight:800; fill:#fff">4</text>
+          <text x="60" y="78" text-anchor="middle" style="font-size:14px; font-weight:700; fill:rgba(244,232,216,.6)">out of 5</text>
+        </svg>
+      </div>
+      <p class="mt16" style="color:#D8C3A8; font-size:16px">Strong on four traits — the only miss is being <b style="color:#fff">futuristic</b>. Add a horizon, and it's exemplary.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 46 · ANALYZE MISSION -->
+<section class="slide anim" data-title="Mission Diagnosis">
+  <div class="kicker">Assignment 3 · Step 3 <span class="lo">· the 9 components</span></div>
+  <h2 class="head">Diagnosing the mission</h2>
+  <div class="body-wrap">
+    <p class="lead" style="margin-bottom:14px">SCSU's 12-word mission is clear and concise — but only touches a couple of the nine components.</p>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:11px; flex:1; align-content:center">
+      <div class="card" style="padding:13px 16px; border-left:4px solid var(--good)"><b style="color:var(--ink)">1 · Customers <span class="tag-ok">present</span></b><div class="note" style="margin-top:2px">"Our students"</div></div>
+      <div class="card" style="padding:13px 16px; border-left:4px solid var(--good)"><b style="color:var(--ink)">2 · Products <span class="tag-ok">present</span></b><div class="note" style="margin-top:2px">Education &amp; preparation</div></div>
+      <div class="card" style="padding:13px 16px; border-left:4px solid var(--amber)"><b style="color:var(--ink)">3 · Markets <span class="tag-no">weak</span></b><div class="note" style="margin-top:2px">Global only inferred</div></div>
+      <div class="card" style="padding:13px 16px; border-left:4px solid var(--bad)"><b style="color:var(--ink)">4 · Technology <span class="tag-no">missing</span></b><div class="note" style="margin-top:2px">Not addressed</div></div>
+      <div class="card" style="padding:13px 16px; border-left:4px solid var(--bad)"><b style="color:var(--ink)">5 · Survival/growth <span class="tag-no">missing</span></b><div class="note" style="margin-top:2px">No financial soundness</div></div>
+      <div class="card" style="padding:13px 16px; border-left:4px solid var(--bad)"><b style="color:var(--ink)">6 · Philosophy <span class="tag-no">missing</span></b><div class="note" style="margin-top:2px">No stated beliefs</div></div>
+      <div class="card" style="padding:13px 16px; border-left:4px solid var(--amber)"><b style="color:var(--ink)">7 · Competence <span class="tag-no">weak</span></b><div class="note" style="margin-top:2px">Edge not detailed</div></div>
+      <div class="card" style="padding:13px 16px; border-left:4px solid var(--bad)"><b style="color:var(--ink)">8 · Public image <span class="tag-no">missing</span></b><div class="note" style="margin-top:2px">No social/environmental note</div></div>
+      <div class="card" style="padding:13px 16px; border-left:4px solid var(--bad)"><b style="color:var(--ink)">9 · Employees <span class="tag-no">missing</span></b><div class="note" style="margin-top:2px">Faculty/staff not valued</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 47 · NEW VISION -->
+<section class="slide anim" data-title="New Vision">
+  <div class="kicker">Assignment 3 · Step 4 <span class="lo">· the rewrite</span></div>
+  <h2 class="head">SCSU's new &amp; improved <span class="accent">vision</span></h2>
+  <div class="two-col" style="align-content:center; align-items:center">
+    <div class="card" style="border-top:5px solid var(--ink-faint); opacity:.85">
+      <h3 class="sub" style="color:var(--ink-faint)">Before</h3>
+      <div class="serif" style="font-size:17px; line-height:1.45; color:var(--ink-soft); font-style:italic">"Through active discovery, applied knowledge and creative interaction, we positively transform our students and the communities where they live and work."</div>
+      <div class="note mt12">Misses the futuristic trait.</div>
+    </div>
+    <div class="panel-yam">
+      <h3 class="sub" style="color:#fff">After</h3>
+      <div class="serif" style="font-size:21px; line-height:1.4; color:#fff; font-style:italic">"Our vision is to be the ultimate destination for interdisciplinary collaboration, fostering breakthroughs in research, creativity, and community engagement."</div>
+      <div class="mt12" style="color:#FBE6D2; font-size:14px">Sharper competitive edge — "the ultimate destination for interdisciplinary collaboration" — and a forward-looking ambition.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 48 · NEW MISSION -->
+<section class="slide anim" data-title="New Mission">
+  <div class="kicker">Assignment 3 · Step 4 <span class="lo">· all 9 components</span></div>
+  <h2 class="head">SCSU's new &amp; improved <span class="accent">mission</span></h2>
+  <div class="body-wrap">
+    <div class="card" style="padding:20px 24px">
+      <div class="serif" style="font-size:17px; line-height:1.7; color:var(--ink); font-style:italic">"We are dedicated to enriching lives through education <b style="color:var(--c1)">(1)</b>, offering a diverse array of academic programs and resources <b style="color:var(--c2)">(2)</b> to meet the needs of our local and global communities <b style="color:var(--c3)">(3)</b>. Embracing cutting-edge technology and innovative teaching practices <b style="color:var(--c4)">(4)</b>, we are steadfast in our commitment to growth, financial stability, and academic excellence <b style="color:var(--c5)">(5)</b>. Grounded in a philosophy of inclusivity, diversity, and ethical responsibility <b style="color:var(--c6)">(6)</b>, our distinctive competence lies in fostering a dynamic and engaged learning environment <b style="color:var(--c7)">(7)</b>. We actively promote a positive public image through community involvement and sustainability efforts <b style="color:var(--c8)">(8)</b> and prioritize the well-being and development of our valued employees <b style="color:var(--c9)">(9)</b> who are integral to our institutional success."</div>
+    </div>
+    <div class="legend mt12" style="justify-content:center">
+      <span class="lchip lit" style="background:var(--c1)">1 Customers</span><span class="lchip lit" style="background:var(--c2)">2 Products</span><span class="lchip lit" style="background:var(--c3)">3 Markets</span><span class="lchip lit" style="background:var(--c4)">4 Technology</span><span class="lchip lit" style="background:var(--c5)">5 Survival</span><span class="lchip lit" style="background:var(--c6)">6 Philosophy</span><span class="lchip lit" style="background:var(--c7)">7 Competence</span><span class="lchip lit" style="background:var(--c8)">8 Image</span><span class="lchip lit" style="background:var(--c9)">9 Employees</span>
+    </div>
+  </div>
+</section>
+
+<!-- 49 · TOOL: SCSU MAKEOVER -->
+<section class="slide anim" data-title="Tool · SCSU Makeover">
+  <div class="kicker">Interactive tool 10 <span class="lo">· before vs after</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">SCSU Makeover — Before &amp; After</div><div class="tbadge">Compare live</div></div>
+    <div class="tool-body">
+      <div class="tabs">
+        <button class="tab on" data-sc="vision">🔭 Vision</button>
+        <button class="tab" data-sc="mission">🎯 Mission</button>
+      </div>
+      <!-- VISION PANE -->
+      <div id="sc-vision">
+        <div class="cmp">
+          <div class="ccol"><div class="ccap old">Before · scores 4 / 5</div><div class="cbody">"Through active discovery, applied knowledge and creative interaction, we positively transform our students and the communities where they live and work."</div></div>
+          <div class="ccol"><div class="ccap new">After · scores 5 / 5</div><div class="cbody">"To be the ultimate destination for interdisciplinary collaboration, fostering breakthroughs in research, creativity, and community engagement."</div></div>
+        </div>
+        <div class="mt16" style="display:grid; grid-template-columns:repeat(5,1fr); gap:9px">
+          <div class="card" style="text-align:center; padding:11px 8px"><b style="font-size:13px; color:var(--ink)">Clear</b><div class="mt8"><span class="tag-ok">✓ ✓</span></div><div class="note" style="margin-top:5px; font-size:11.5px">Both</div></div>
+          <div class="card" style="text-align:center; padding:11px 8px"><b style="font-size:13px; color:var(--ink)">Futuristic</b><div class="mt8"><span class="tag-no">✗</span> → <span class="tag-ok">✓</span></div><div class="note" style="margin-top:5px; font-size:11.5px">Fixed</div></div>
+          <div class="card" style="text-align:center; padding:11px 8px"><b style="font-size:13px; color:var(--ink)">Concise</b><div class="mt8"><span class="tag-ok">✓ ✓</span></div><div class="note" style="margin-top:5px; font-size:11.5px">Both</div></div>
+          <div class="card" style="text-align:center; padding:11px 8px"><b style="font-size:13px; color:var(--ink)">Unique</b><div class="mt8"><span class="tag-ok">✓ ✓</span></div><div class="note" style="margin-top:5px; font-size:11.5px">Sharper</div></div>
+          <div class="card" style="text-align:center; padding:11px 8px"><b style="font-size:13px; color:var(--ink)">Inspiring</b><div class="mt8"><span class="tag-ok">✓ ✓</span></div><div class="note" style="margin-top:5px; font-size:11.5px">Both</div></div>
+        </div>
+      </div>
+      <!-- MISSION PANE -->
+      <div id="sc-mission" style="display:none">
+        <div class="row" style="justify-content:space-between; margin-bottom:12px">
+          <div class="note">The rewrite grows from <b style="color:var(--yam-deep)">~2 components</b> to <b style="color:var(--yam-deep)">all 9</b>.</div>
+          <button class="btn sm" id="sc-hl">Highlight the 9 components</button>
+        </div>
+        <div class="cmp">
+          <div class="ccol"><div class="ccap old">Before · 12 words</div><div class="cbody">"We prepare our students for life, work and citizenship in the twenty-first century."</div></div>
+          <div class="ccol"><div class="ccap new">After · all 9 components</div><div class="cbody" id="sc-new-mission" style="font-size:14px; line-height:1.6">We are dedicated to <span class="cseg cc1">enriching lives through education</span>, offering <span class="cseg cc2">a diverse array of academic programs and resources</span> for <span class="cseg cc3">our local and global communities</span>. Embracing <span class="cseg cc4">cutting-edge technology and innovative teaching</span>, we are committed to <span class="cseg cc5">growth, financial stability, and academic excellence</span>. Grounded in a <span class="cseg cc6">philosophy of inclusivity, diversity, and ethical responsibility</span>, our <span class="cseg cc7">distinctive competence is a dynamic, engaged learning environment</span>. We promote a <span class="cseg cc8">positive public image through community &amp; sustainability efforts</span> and value our <span class="cseg cc9">employees</span>.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 50 · IMPLICATIONS -->
+<section class="slide anim" data-title="Implications">
+  <div class="kicker">Implications for strategists · Figure 2-2 <span class="lo">· the bigger loop</span></div>
+  <h2 class="head">Vision &amp; mission → <span class="accent">competitive advantage</span></h2>
+  <div class="two-col wide-right">
+    <div>
+      <p>The whole point: firms succeed by attracting and keeping customers, and they do that by being unique. The <strong>distinctive-competence</strong> component is where that uniqueness lives.</p>
+      <p class="mt12">Without effective statements, short-term actions can undercut long-term interests. A clear vision &amp; mission keeps customers, employees &amp; shareholders all "on a mission" to see the firm win.</p>
+    </div>
+    <div class="panel" style="display:flex; align-items:center; justify-content:center; background:linear-gradient(160deg,#FDF8F0,#F4E8D6)">
+      <svg viewBox="0 0 320 300" style="width:100%; max-width:300px">
+        <defs><marker id="ah2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#CC5801"/></marker></defs>
+        <circle cx="160" cy="150" r="50" fill="#CC5801"/><text x="160" y="146" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">Competitive</text><text x="160" y="160" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">Advantage</text>
+        <rect x="110" y="14" width="100" height="40" rx="9" fill="#2A1B10"/><text x="160" y="32" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Establish</text><text x="160" y="45" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Vision &amp; Mission</text>
+        <rect x="246" y="130" width="66" height="40" rx="9" fill="#8F3D00"/><text x="279" y="148" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Formulate</text><text x="279" y="161" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Strategy</text>
+        <rect x="178" y="246" width="80" height="40" rx="9" fill="#8F3D00"/><text x="218" y="270" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Implement</text>
+        <rect x="62" y="246" width="80" height="40" rx="9" fill="#8F3D00"/><text x="102" y="264" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Evaluate &amp;</text><text x="102" y="277" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Adapt</text>
+        <rect x="8" y="130" width="66" height="40" rx="9" fill="#8F3D00"/><text x="41" y="154" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Gain</text>
+        <path d="M210 40 Q280 60 285 128" fill="none" stroke="#CC5801" stroke-width="2.5" marker-end="url(#ah2)"/>
+        <path d="M279 170 Q270 230 258 250" fill="none" stroke="#CC5801" stroke-width="2.5" marker-end="url(#ah2)"/>
+        <path d="M178 270 Q160 280 142 270" fill="none" stroke="#CC5801" stroke-width="2.5" marker-end="url(#ah2)"/>
+        <path d="M62 266 Q30 230 41 172" fill="none" stroke="#CC5801" stroke-width="2.5" marker-end="url(#ah2)"/>
+        <path d="M41 128 Q50 60 110 38" fill="none" stroke="#CC5801" stroke-width="2.5" marker-end="url(#ah2)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 51 · CATHEDRAL -->
+<section class="slide slide--quote anim" data-title="The Cathedral">
+  <div class="stamp" style="position:absolute; top:34px; left:72px; right:auto">Chapter close · Peter Schultz, former CEO of Porsche</div>
+  <div class="bigquote" style="font-size:32px; max-width:32ch"><span class="mark">"</span>Three workers were building a church. Asked their job, one said "pouring cement," one "earning a paycheck," and one "helping to build a cathedral." To the extent we see the cathedral in our work, the job seems more worthwhile.</div>
+  <div class="quote-by">On finding the cathedral<span>Good strategists — and a clear mission — help us find the cathedral in what could otherwise be dismal issues and empty causes.</span></div>
+</section>
+
+<!-- 52 · TAKEAWAYS -->
+<section class="slide anim" data-title="Takeaways">
+  <div class="kicker">Chapter summary <span class="lo">· what to remember</span></div>
+  <h2 class="head">Five things to carry forward</h2>
+  <div class="body-wrap">
+    <div style="display:flex; flex-direction:column; gap:11px; flex:1; justify-content:center">
+      <div class="card" style="display:flex; gap:16px; align-items:center; padding:16px 20px"><div style="font-size:26px; font-weight:800; color:var(--yam); font-family:var(--serif); width:30px">1</div><div><b style="color:var(--ink)">Order matters.</b> <span style="color:var(--ink-soft)">Core values → vision → mission. Vision ("become") comes before mission ("business").</span></div></div>
+      <div class="card" style="display:flex; gap:16px; align-items:center; padding:16px 20px"><div style="font-size:26px; font-weight:800; color:var(--yam); font-family:var(--serif); width:30px">2</div><div><b style="color:var(--ink)">Two yardsticks.</b> <span style="color:var(--ink-soft)">Vision = the 5-out-of-5 test; mission = 10 characteristics + 9 components.</span></div></div>
+      <div class="card" style="display:flex; gap:16px; align-items:center; padding:16px 20px"><div style="font-size:26px; font-weight:800; color:var(--yam); font-family:var(--serif); width:30px">3</div><div><b style="color:var(--ink)">Customer-first.</b> <span style="color:var(--ink-soft)">Write every component from the customer's view; sell utility, not the product.</span></div></div>
+      <div class="card" style="display:flex; gap:16px; align-items:center; padding:16px 20px"><div style="font-size:26px; font-weight:800; color:var(--yam); font-family:var(--serif); width:30px">4</div><div><b style="color:var(--ink)">Edge first.</b> <span style="color:var(--ink-soft)">Distinctive competence is the most important component — it's your competitive advantage.</span></div></div>
+      <div class="card" style="display:flex; gap:16px; align-items:center; padding:16px 20px"><div style="font-size:26px; font-weight:800; color:var(--yam); font-family:var(--serif); width:30px">5</div><div><b style="color:var(--ink)">Living documents.</b> <span style="color:var(--ink-soft)">Enduring but never cast in stone — revisit them, especially when you're succeeding.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 53 · THANK YOU -->
+<section class="slide slide--section anim" data-title="Thank You" data-dark="1">
+  <div class="kicker">Fin</div>
+  <h2 style="font-size:64px">Thank you.</h2>
+  <div class="sec-sub" style="margin-bottom:24px">Chapter 2 &amp; Assignment 3, made interactive. Every tool in this deck runs right here — no install, no code. Use ← → or the arrows below to revisit any of the ten.</div>
+  <div style="display:flex; gap:30px; flex-wrap:wrap">
+    <div class="m" style="border-left:3px solid var(--yam-bright); padding-left:14px"><div style="font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:rgba(244,232,216,.55)">Prepared by</div><div style="font-size:17px; font-weight:700; color:#FBF1E2; margin-top:3px">Naomie Bambara · MGMT 497</div></div>
+    <div class="m" style="border-left:3px solid var(--yam-bright); padding-left:14px"><div style="font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:rgba(244,232,216,.55)">Source</div><div style="font-size:17px; font-weight:700; color:#FBF1E2; margin-top:3px">David — Strategic Management, 17e, Ch. 2</div></div>
+    <div class="m" style="border-left:3px solid var(--yam-bright); padding-left:14px"><div style="font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:rgba(244,232,216,.55)">More examples</div><div style="font-size:17px; font-weight:700; color:#FBF1E2; margin-top:3px">missionstatements.com · themarketingblender.com</div></div>
+  </div>
+</section>
+
+<!-- ===================== END SLIDES ===================== -->
+
+<!-- shared overlays -->
+<div class="stamp" id="stamp"><b id="stamp-n">01</b> / <span id="stamp-t">53</span></div>
+<div class="hint-toast" id="hint">Use <b>←</b> <b>→</b> keys or the arrows to move · press <b>F</b> for fullscreen</div>
+
+<!-- shared navigation footer -->
+<div class="footer" id="footer">
+  <div class="brandmark">MGMT 497 <span>· Vision &amp; Mission</span></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="counter"><b id="cnum">01</b> / <span id="ctot">53</span></div>
+  <div class="navbtns">
+    <button id="prev" aria-label="Previous slide">‹</button>
+    <button id="next" aria-label="Next slide">›</button>
+    <button class="iconbtn" id="fs" aria-label="Toggle fullscreen">⛶</button>
+  </div>
+</div>
+
+  </div><!-- /stage -->
+</div><!-- /viewport -->
+
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s);};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+var pad=function(n){return n<10?'0'+n:''+n;};
+var cap=function(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;};
+var COMP=['Customers','Products / Services','Markets','Technology','Survival, growth &amp; profitability','Philosophy','Distinctive competence','Public image','Employees'];
+var CCOL=['','var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)','var(--c7)','var(--c8)','var(--c9)'];
+
+/* ===== SCALE-TO-FIT ===== */
+var stage=$('#stage');
+function scaleStage(){
+  var sc=Math.min(window.innerWidth/1280, window.innerHeight/720);
+  stage.style.transform='scale('+sc+')';
+}
+window.addEventListener('resize',scaleStage); scaleStage();
+
+/* ===== NAVIGATION ===== */
+var slides=$$('.slide'), cur=0, LEN=slides.length;
+$('#ctot').textContent=pad(LEN); $('#stamp-t').textContent=pad(LEN);
+var footer=$('#footer'), stamp=$('#stamp');
+function update(){
+  var s=slides[cur];
+  $('#bar').style.width=((cur+1)/LEN*100)+'%';
+  $('#cnum').textContent=pad(cur+1); $('#stamp-n').textContent=pad(cur+1);
+  $('#prev').disabled=(cur===0); $('#next').disabled=(cur===LEN-1);
+  var dark=(s.dataset.dark==='1')||s.classList.contains('slide--section');
+  footer.classList.toggle('dark',dark); stamp.classList.toggle('dark',dark);
+  stamp.style.display=s.classList.contains('slide--title')?'none':'block';
+}
+function goTo(n){
+  n=Math.max(0,Math.min(LEN-1,n)); if(n===cur && slides[cur].classList.contains('active')) {update();return;}
+  slides[cur].classList.remove('active'); cur=n;
+  var s=slides[cur]; s.classList.remove('anim'); void s.offsetWidth; s.classList.add('anim','active');
+  update();
+}
+$('#next').onclick=function(){goTo(cur+1);};
+$('#prev').onclick=function(){goTo(cur-1);};
+$('#fs').onclick=function(){ if(!document.fullscreenElement){ if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); } else { if(document.exitFullscreen) document.exitFullscreen(); } };
+document.addEventListener('keydown',function(e){
+  var t=e.target.tagName;
+  var inField=(t==='INPUT'||t==='TEXTAREA'||t==='SELECT');
+  if(inField && (e.key===' '||e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key==='ArrowUp'||e.key==='ArrowDown')) return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();goTo(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();goTo(cur-1);}
+  else if(e.key==='Home'){e.preventDefault();goTo(0);}
+  else if(e.key==='End'){e.preventDefault();goTo(LEN-1);}
+  else if(e.key==='f'||e.key==='F'){ $('#fs').click(); }
+});
+update();
+
+/* =========================================================
+   TOOL 01 — MODEL EXPLORER
+   ========================================================= */
+(function(){
+  var data={
+    vm:{t:'Vision &amp; Mission — the starting line',p:'Carefully prepared vision and mission statements are widely recognized as the first step in strategic management. Every later choice aims at the direction they set.',s:'Formulation',n:'2'},
+    ext:{t:'External Assessment',p:'Scan the outside world — economic, social, political, technological and competitive forces — to spot opportunities and threats.',s:'Formulation',n:'3'},
+    int:{t:'Internal Assessment',p:'Look inward at management, marketing, finance, operations and information systems to find strengths and weaknesses.',s:'Formulation',n:'4'},
+    act:{t:'Strategies in Action',p:'Set long-term objectives and the types of strategies a firm can pursue — integration, intensive, diversification and defensive moves.',s:'Formulation',n:'5'},
+    choice:{t:'Strategy Analysis &amp; Choice',p:'Use matrices and analytical tools to generate, evaluate and prioritize the best strategies to pursue.',s:'Formulation',n:'6'},
+    impl1:{t:'Implementing — Management &amp; Marketing',p:'Turn strategy into action: set annual objectives, structure the organization, allocate resources and align marketing.',s:'Implementation',n:'7'},
+    impl2:{t:'Implementing — Finance &amp; Accounting',p:'Fund the plan: project financial statements, evaluate investments and manage the money side of execution.',s:'Implementation',n:'8'},
+    eval:{t:'Strategy Evaluation &amp; Governance',p:'Measure results, monitor change and take corrective action — with governance keeping it all accountable.',s:'Evaluation',n:'9'},
+    ethics:{t:'Business Ethics, Sustainability &amp; Social Responsibility',p:'A theme that wraps the whole model (Chapter 10) — doing strategy responsibly toward people and planet.',s:'All stages',n:'10'},
+    global:{t:'Global &amp; International Issues',p:'The other wrap-around theme (Chapter 11) — competing across borders and cultures.',s:'All stages',n:'11'}
+  };
+  var model=$('#mx-model'); if(!model) return; var last=null;
+  $$('[data-mx]',model).forEach(function(b){
+    b.addEventListener('click',function(){
+      var d=data[b.getAttribute('data-mx')]; if(!d) return;
+      $('#mx-h').innerHTML=d.t; $('#mx-p').innerHTML=d.p; $('#mx-stage').innerHTML=d.s; $('#mx-num').textContent=d.n;
+      if(last) last.style.outline=''; b.style.outline='3px solid #fff'; b.style.outlineOffset='2px'; last=b;
+    });
+  });
+})();
+
+/* =========================================================
+   TOOL 02 — CORE VALUES BUILDER
+   ========================================================= */
+(function(){
+  var pal=$('#cv-palette'); if(!pal) return;
+  var VALUES=['Integrity','Fairness','Teamwork','Accountability','Innovation','Customers first','Excellence','Honesty','Continuous improvement','Equal opportunity','Discipline','Stewardship','Respect','Courage','Transparency','Inclusion'];
+  var chosen=[];
+  VALUES.forEach(function(v){
+    var c=document.createElement('span'); c.className='chip'; c.textContent=v;
+    c.addEventListener('click',function(){
+      var i=chosen.indexOf(v);
+      if(i>=0){chosen.splice(i,1); c.classList.remove('on');}
+      else { if(chosen.length>=6){flash();return;} chosen.push(v); c.classList.add('on'); }
+      render();
+    });
+    pal.appendChild(c);
+  });
+  var cnt=$('#cv-count');
+  function flash(){ cnt.textContent='Max 6 — remove one first'; setTimeout(function(){cnt.textContent=chosen.length+' / 6 chosen';},1100); }
+  function joinList(a){ a=a.map(function(x){return x.toLowerCase();});
+    if(a.length===1) return a[0];
+    if(a.length===2) return a[0]+' and '+a[1];
+    return a.slice(0,-1).join(', ')+', and '+a[a.length-1];
+  }
+  function render(){
+    cnt.textContent=chosen.length+' / 6 chosen';
+    var out=$('#cv-out');
+    if(!chosen.length){ out.innerHTML='<span class="ph">Tap a few values to begin…</span>'; return; }
+    out.innerHTML='We are committed to <b style="color:var(--yam-deep)">'+joinList(chosen)+'</b>. These core values are our foundation — fixed, and almost never changing.';
+  }
+  $('#cv-clear').onclick=function(){ chosen=[]; $$('.chip',pal).forEach(function(c){c.classList.remove('on');}); render(); };
+})();
+
+/* =========================================================
+   TOOL 03 — VISION 5-OUT-OF-5 TESTER
+   ========================================================= */
+(function(){
+  var box=$('#vt-opts'); if(!box) return;
+  var TRAITS=[
+    {k:'Clear',d:'Reveals the industry &amp; what the firm strives to become'},
+    {k:'Futuristic',d:'Says what it will become within ~5 years'},
+    {k:'Concise',d:'One sentence in length'},
+    {k:'Unique',d:'Reveals the competitive advantage'},
+    {k:'Inspiring',d:'Motivates readers to support the firm'}
+  ];
+  var EX={
+    harley:{co:'Harley-Davidson',text:'To fulfill dreams through the experiences of motorcycling, for all time.',marks:[true,true,true,true,true],note:'Table 2-1: exemplary — it hits all five in just 11 words.'},
+    starbucks:{co:'Starbucks',text:'To be the premier purveyor of the finest coffee in the world, keeping our uncompromising principles as we grow.',marks:[true,true,true,true,true],note:'Table 2-1: an exemplary 5-out-of-5 vision.'},
+    instagram:{co:'Instagram',text:"To capture and share the world's moments.",marks:[false,false,true,false,false],note:'Table 2-2: lacks Clear, Futuristic, Unique &amp; Inspiring — only Concise.'},
+    zappos:{co:'Zappos',text:'To deliver happiness to customers, employees, and vendors.',marks:[false,false,true,false,false],note:'Table 2-2: lacks Clear, Futuristic, Unique &amp; Inspiring.'},
+    scsu:{co:'SCSU (current)',text:'Through active discovery, applied knowledge and creative interaction, we positively transform our students and the communities where they live and work.',marks:[true,false,true,true,true],note:"Naomie's analysis: strong on four traits — the only miss is being futuristic (4/5)."},
+    mine:{co:'Type my own',text:'',marks:[false,false,false,false,false],note:''}
+  };
+  var state=[false,false,false,false,false], curEx=null;
+  TRAITS.forEach(function(tr,i){
+    var o=document.createElement('div'); o.className='opt';
+    o.innerHTML='<div class="box">✓</div><div class="lab">'+tr.k+'<b>'+tr.d+'</b></div>';
+    o.addEventListener('click',function(){ state[i]=!state[i]; o.classList.toggle('on',state[i]); draw(); });
+    box.appendChild(o);
+  });
+  var exWrap=$('#vt-examples');
+  Object.keys(EX).forEach(function(key){
+    var c=document.createElement('span'); c.className='chip'; c.style.cursor='pointer'; c.textContent=EX[key].co;
+    c.addEventListener('click',function(){
+      $$('.chip',exWrap).forEach(function(x){x.classList.remove('on');}); c.classList.add('on');
+      curEx=EX[key];
+      $('#vt-input').value=curEx.text;
+      $('#vt-input').readOnly=(key!=='mine');
+      state=[false,false,false,false,false]; syncOpts();
+      $('#vt-reveal').style.display=(key==='mine')?'none':'inline-block';
+      if(key==='mine'){ $('#vt-input').focus(); }
+      draw(true);
+    });
+    exWrap.appendChild(c);
+  });
+  function syncOpts(){ $$('.opt',box).forEach(function(o,i){ o.classList.toggle('on',state[i]); }); }
+  function draw(reset){
+    var score=state.filter(Boolean).length;
+    var C=276.46;
+    $('#vt-ring').style.strokeDashoffset=C*(1-score/5);
+    $('#vt-ring').style.stroke=(score===5)?'var(--good)':'var(--yam)';
+    $('#vt-score').textContent=score;
+    var miss=TRAITS.filter(function(t,i){return !state[i];}).map(function(t){return t.k;});
+    var v=$('#vt-verdict'), title, body;
+    if(reset && score===0){ title='Read it, then tap each trait'; body='Mark every characteristic this statement meets. Five out of five is exemplary.'; }
+    else if(score===0){ title='No traits marked yet'; body='Tap the characteristics this vision meets.'; }
+    else if(score===5){ title='Exemplary — 5 out of 5!'; body='This vision passes the full test: clear, futuristic, concise, unique and inspiring.'; }
+    else if(score>=3){ title='Solid, not yet exemplary'; body='Still missing: '+miss.join(', ')+'. Close those gaps to reach 5/5.'; }
+    else { title='Weak — needs work'; body='Missing: '+miss.join(', ')+'. Most weak visions forget to be futuristic and unique.'; }
+    v.innerHTML='<span class="v-title">'+title+'</span>'+body;
+  }
+  $('#vt-reveal').onclick=function(){
+    if(!curEx) return; state=curEx.marks.slice(); syncOpts(); draw();
+    $('#vt-verdict').innerHTML='<span class="v-title">Textbook verdict — '+curEx.marks.filter(Boolean).length+'/5</span>'+curEx.note;
+  };
+  // input edits (for "my own") recompute nothing automatic; user self-marks
+  draw();
+})();
+
+/* =========================================================
+   TOOL 04 — MISSION COMPONENT X-RAY
+   ========================================================= */
+(function(){
+  var pick=$('#ma-pick'); if(!pick) return;
+  var DATA={
+    charter:[ {t:'Our fleet of fast, clean deep-sea fishing boats ',c:2},{t:'offers outdoor enthusiasts ',c:1},{t:'an exciting adventure off the coast of North Carolina. ',c:3},{t:'Using the latest safety and fish-finding equipment ',c:4},{t:'and emission-friendly engines, ',c:8},{t:'our captain and first mate are the most experienced in the industry. ',c:7},{t:'Our friendly staff ',c:9},{t:'follows the Golden Rule ',c:6},{t:'and charges the lowest possible prices to foster repeat customers.',c:5} ],
+    hershey:[ {t:'We bring sweet moments ',c:2},{t:'of Hershey happiness ',c:6},{t:'to the world ',c:3},{t:'every day.',c:0} ],
+    ups:[ {t:'We strive to be the most timely and dependable parcel and freight delivery service ',c:2},{t:'in the world. ',c:3},{t:'By implementing the latest tracking technology, ',c:4},{t:'we profitably grow ',c:5},{t:'by offering individuals and businesses ',c:1},{t:'dependable, accurate delivery times. ',c:7},{t:'We promote from within to improve morale among all employees. ',c:9},{t:'Our philosophy ',c:6},{t:'is to responsibly balance the needs of customers, shareholders and communities.',c:8} ],
+    crocs:[ {t:'Crocs provides profound comfort, fun and innovation in all our shoe models. ',c:2},{t:'Through our Croslite technology, ',c:4},{t:'we give men, women, and children ',c:1},{t:'lasting comfort all day. ',c:7},{t:'We expand our brand throughout the world ',c:3},{t:'while saving on costs ',c:5},{t:'and protecting the environment ',c:8},{t:'with package-less shoes. We believe good ethics is good business ',c:6},{t:'and take care of our employees and shareholders.',c:9} ],
+    scsu:[ {t:'We are dedicated to enriching lives through education, ',c:1},{t:'offering a diverse array of academic programs and resources ',c:2},{t:'for our local and global communities. ',c:3},{t:'Embracing cutting-edge technology and innovative teaching, ',c:4},{t:'we are committed to growth, financial stability, and academic excellence. ',c:5},{t:'Grounded in a philosophy of inclusivity, diversity, and ethical responsibility, ',c:6},{t:'our distinctive competence is a dynamic, engaged learning environment. ',c:7},{t:'we promote a positive public image through community and sustainability efforts ',c:8},{t:'and value the well-being of our employees.',c:9} ]
+  };
+  var picks=[false,false,false,false,false,false,false,false,false], revealed=false;
+  var optBox=$('#ma-opts');
+  COMP.forEach(function(name,i){
+    var o=document.createElement('div'); o.className='opt'; o.style.padding='8px 11px';
+    o.innerHTML='<div class="box" style="width:20px;height:20px">✓</div><div class="lab" style="font-size:13px">'+(i+1)+' · '+name+'</div>';
+    o.addEventListener('click',function(){ if(revealed)return; picks[i]=!picks[i]; o.classList.toggle('on',picks[i]); });
+    optBox.appendChild(o);
+  });
+  function present(segs){ var set={}; segs.forEach(function(s){if(s.c>0)set[s.c]=1;}); return set; }
+  function plain(segs){ return segs.map(function(s){return s.t;}).join(''); }
+  function load(){
+    var segs=DATA[pick.value];
+    $('#ma-stmt').innerHTML=plain(segs);
+    picks=[false,false,false,false,false,false,false,false,false]; revealed=false;
+    $$('.opt',optBox).forEach(function(o){o.classList.remove('on');});
+    $('#ma-legend').style.display='none'; $('#ma-result').style.display='none';
+  }
+  $('#ma-reveal').onclick=function(){
+    var segs=DATA[pick.value]; revealed=true;
+    $('#ma-stmt').innerHTML=segs.map(function(s){ return s.c>0?'<span style="color:'+CCOL[s.c]+';font-weight:700">'+s.t+'</span>':s.t; }).join('');
+    var pres=present(segs);
+    var leg=$('#ma-legend'); leg.style.display='flex'; leg.innerHTML='';
+    for(var k=1;k<=9;k++){ var lit=pres[k]?'lit':''; leg.innerHTML+='<span class="lchip '+lit+'" style="background:'+CCOL[k]+'">'+k+' '+COMP[k-1].split(' ')[0]+'</span>'; }
+    var hits=0,extra=0,total=Object.keys(pres).length;
+    for(var i=0;i<9;i++){ var p=!!pres[i+1]; if(picks[i]&&p)hits++; if(picks[i]&&!p)extra++; }
+    var r=$('#ma-result'); r.style.display='block';
+    var emoji=(hits===total&&extra===0)?'🎯':(hits>=total-1?'👍':'🔍');
+    r.innerHTML='<div style="font-size:32px">'+emoji+'</div><div class="verdict" style="margin-top:6px"><span class="v-title">You found '+hits+' of '+total+' components</span>'+(extra?('<span style="color:var(--bad)">'+extra+' you marked aren\u2019t present.</span> '):'')+'This statement contains <b style="color:var(--yam-deep)">'+total+' of the 9</b> components.</div>';
+  };
+  $('#ma-reset').onclick=load;
+  pick.addEventListener('change',load);
+  load();
+})();
+
+/* =========================================================
+   TOOL 05 — MISSION BUILDER
+   ========================================================= */
+(function(){
+  var grid=$('#mb-grid'); if(!grid) return;
+  var F=[
+    {n:1,l:'Customers',ph:'busy families & young professionals',ex:'busy families and young professionals'},
+    {n:2,l:'Products / Services',ph:'freshly-roasted coffee & pastries',ex:'freshly roasted coffee and pastries'},
+    {n:3,l:'Markets',ph:'across the Midwest',ex:'across the Midwest'},
+    {n:4,l:'Technology',ph:'a mobile order-ahead app',ex:'a mobile order-ahead app'},
+    {n:5,l:'Survival / Growth',ph:'growing to reward our owners',ex:'growing sustainably to reward our owners'},
+    {n:6,l:'Philosophy',ph:'treating every guest like a neighbor',ex:'treating every guest like a neighbor'},
+    {n:7,l:'Distinctive competence',ph:'the friendliest baristas in town',ex:'the friendliest, best-trained baristas in town'},
+    {n:8,l:'Public image',ph:'compostable cups & local sourcing',ex:'compostable cups and locally sourced beans'},
+    {n:9,l:'Employees',ph:'baristas we train & promote',ex:'baristas we invest in and promote from within'}
+  ];
+  var inputs=[];
+  F.forEach(function(f){
+    var d=document.createElement('div'); d.className='bfield';
+    d.innerHTML='<label><span class="num">'+f.n+'</span>'+f.l+'</label>';
+    var inp=document.createElement('input'); inp.type='text'; inp.placeholder=f.ph; inp.setAttribute('data-ex',f.ex);
+    inp.addEventListener('input',render); d.appendChild(inp); grid.appendChild(d); inputs.push(inp);
+  });
+  function val(i){return inputs[i].value.trim();}
+  function render(){
+    var c=inputs.map(function(x){return x.value.trim();});
+    var S=[];
+    var serve='';
+    if(c[0]) serve='We serve '+c[0]; else if(c[1]) serve='We provide '+c[1];
+    if(c[0]&&c[1]) serve+=' with '+c[1];
+    if(c[2]) serve+=(serve?' ':'We operate ')+c[2];
+    if(serve) S.push(cap(serve)+'.');
+    var tech='';
+    if(c[3]) tech='using '+c[3]+', ';
+    if(c[4]) tech+='we are committed to '+c[4]; else if(c[3]) tech+='we keep improving';
+    if(tech) S.push(cap(tech)+'.');
+    var phil='';
+    if(c[5]) phil='guided by a philosophy of '+c[5]+', ';
+    if(c[6]) phil+='our distinctive strength is '+c[6]; else if(c[5]) phil+='we stay true to our beliefs';
+    if(phil) S.push(cap(phil)+'.');
+    var img='';
+    if(c[7]) img='we champion '+c[7];
+    if(c[8]) img+=(img?' and ':'we ')+'value '+c[8];
+    if(img) S.push(cap(img)+'.');
+    var out=$('#mb-out');
+    if(!S.length){ out.innerHTML='<span class="ph">Start typing above to build your statement…</span>'; }
+    else out.textContent=S.join(' ');
+    var words=S.join(' ').split(/\s+/).filter(Boolean).length;
+    $('#mb-words').textContent=words;
+    var wm=$('#mb-wmeter'); wm.classList.toggle('red',words>100);
+    wm.querySelector('.fill').style.width=Math.min(words/100*100,100)+'%';
+    var filled=c.filter(Boolean).length;
+    $('#mb-comp').textContent=filled+' / 9';
+    $('#mb-cmeter').querySelector('.fill').style.width=(filled/9*100)+'%';
+  }
+  $('#mb-example').onclick=function(){ inputs.forEach(function(x){x.value=x.getAttribute('data-ex');}); render(); };
+  $('#mb-clear').onclick=function(){ inputs.forEach(function(x){x.value='';}); render(); };
+  render();
+})();
+
+/* =========================================================
+   TOOL 06 — RANKING CHALLENGE
+   ========================================================= */
+(function(){
+  var list=$('#rk-list'); if(!list) return;
+  var NAMES=['Customers','Products / Services','Markets','Technology','Survival, growth &amp; profit','Philosophy','Distinctive competence','Public image','Employees'];
+  var EXPERT=['Distinctive competence','Customers','Philosophy'];
+  var order=NAMES.slice(), revealed=false;
+  function clean(s){return s.replace('&amp;','&');}
+  function draw(){
+    list.innerHTML='';
+    order.forEach(function(nm,i){
+      var row=document.createElement('div'); row.className='rankrow';
+      if(revealed && i<3) row.classList.add('top3');
+      var badge='';
+      if(revealed && i<3){ var inTop=EXPERT.indexOf(clean(nm))>=0; badge='<span class="badge'+(inTop?'':' miss')+'">'+(inTop?'Top 3 ✓':'not top 3')+'</span>'; }
+      row.innerHTML='<div class="pos">'+(i+1)+'</div><div class="nm">'+nm+'</div>'+badge+
+        '<div class="arrows"><button data-up="'+i+'">▲</button><button data-dn="'+i+'">▼</button></div>';
+      list.appendChild(row);
+    });
+    $$('[data-up]',list).forEach(function(b){ b.onclick=function(){ if(revealed)return; var i=+b.getAttribute('data-up'); if(i>0){ var t=order[i];order[i]=order[i-1];order[i-1]=t; draw(); } }; });
+    $$('[data-dn]',list).forEach(function(b){ b.onclick=function(){ if(revealed)return; var i=+b.getAttribute('data-dn'); if(i<order.length-1){ var t=order[i];order[i]=order[i+1];order[i+1]=t; draw(); } }; });
+  }
+  $('#rk-reveal').onclick=function(){
+    revealed=true; draw();
+    var top3=order.slice(0,3).map(clean);
+    var hits=EXPERT.filter(function(e){return top3.indexOf(e)>=0;}).length;
+    var exact=(top3[0]===EXPERT[0]&&top3[1]===EXPERT[1]&&top3[2]===EXPERT[2]);
+    var emoji=exact?'🏆':(hits===3?'🎯':(hits>=2?'👍':'🤔'));
+    $('#rk-emoji').textContent=emoji;
+    var msg;
+    if(exact) msg='Perfect — exact match with the authors\u2019 ranking!';
+    else if(hits===3) msg='All three of the most-emphasized components are in your top three — just a different order.';
+    else msg='You placed <b style="color:var(--yam-deep)">'+hits+' of 3</b> of the most-emphasized components in your top three.';
+    $('#rk-result').innerHTML='<span class="v-title">Experts: 1·Distinctive competence  2·Customers  3·Philosophy</span>'+msg+' (All nine matter — these three lead.)';
+    $('#rk-shuffle').style.display='inline-block'; this.style.display='none';
+  };
+  $('#rk-shuffle').onclick=function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+    revealed=false; draw(); $('#rk-reveal').style.display='inline-block'; this.style.display='none'; $('#rk-emoji').textContent='🤔';
+    $('#rk-result').innerHTML='<span class="v-title">Set your order, then reveal</span>Rank all nine from most to least important, then check against the experts.';
+  };
+  draw();
+})();
+
+/* =========================================================
+   TOOL 07 — SORTING GAME
+   ========================================================= */
+(function(){
+  var qEl=$('#sg-q'); if(!qEl) return;
+  var Q=[
+    {t:'"What do we want to become?"',a:'vision',e:'The defining question of a vision statement.'},
+    {t:'"What is our business?"',a:'mission',e:'Drucker\u2019s question — the heart of a mission.'},
+    {t:'A declaration of our reason for being',a:'mission',e:'Mission = an enduring statement of purpose.'},
+    {t:'Should be just one sentence',a:'vision',e:'Vision statements are ideally a single sentence.'},
+    {t:'Kept under about 100 words',a:'mission',e:'A recommended length for mission statements.'},
+    {t:'Established first, before the others',a:'vision',e:'Vision comes before the mission.'},
+    {t:'Includes the nine components',a:'mission',e:'Customers, products, markets… all nine.'},
+    {t:'Integrity, fairness, teamwork, accountability',a:'values',e:'These are core values — the ethical foundation.'},
+    {t:'Reveals what we\u2019ll become within five years',a:'vision',e:'The "futuristic" trait of a vision.'},
+    {t:'"The doing piece"',a:'mission',e:'Mission is the doing; vision is the dreaming.'},
+    {t:'Almost never changes — our bedrock',a:'values',e:'Core values transcend fads and cycles.'},
+    {t:'Must be reconciliatory among stakeholders',a:'mission',e:'A key characteristic of a mission statement.'}
+  ];
+  var i=0,score=0,answered=false;
+  $('#sg-total').textContent=Q.length;
+  function show(){
+    answered=false; var q=Q[i];
+    $('#sg-qnum').textContent=i+1; $('#sg-score').textContent=score;
+    qEl.textContent=q.t; $('#sg-feed').textContent=''; $('#sg-feed').className='feedline';
+    $('#sg-next').style.display='none'; $('#sg-restart').style.display='none';
+    $$('[data-sg]').forEach(function(b){ b.disabled=false; b.classList.remove('correct','wrong'); });
+  }
+  $$('[data-sg]').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(answered)return; answered=true; var q=Q[i]; var pick=b.getAttribute('data-sg');
+      $$('[data-sg]').forEach(function(x){ x.disabled=true; if(x.getAttribute('data-sg')===q.a) x.classList.add('correct'); });
+      var fe=$('#sg-feed');
+      if(pick===q.a){ score++; $('#sg-score').textContent=score; fe.textContent='✓ Correct! '+q.e; fe.className='feedline ok'; }
+      else { b.classList.add('wrong'); fe.textContent='✗ Not quite — '+q.e; fe.className='feedline no'; }
+      if(i<Q.length-1) $('#sg-next').style.display='inline-block';
+      else finish();
+    });
+  });
+  function finish(){
+    $('#sg-restart').style.display='inline-block';
+    var fe=$('#sg-feed'); fe.innerHTML='Final score: <b>'+score+' / '+Q.length+'</b> — '+(score>=10?'excellent grasp!':score>=7?'solid work!':'review the vision/mission split and try again.'); fe.className='feedline ok';
+  }
+  $('#sg-next').onclick=function(){ i++; show(); };
+  $('#sg-restart').onclick=function(){ i=0;score=0; show(); };
+  show();
+})();
+
+/* =========================================================
+   TOOL 08 — MISSION GRADER
+   ========================================================= */
+(function(){
+  var input=$('#gr-input'); if(!input) return;
+  var picks=[true,true,true,true,true,true,true,true,true];
+  var optBox=$('#gr-opts');
+  COMP.forEach(function(name,i){
+    var o=document.createElement('div'); o.className='opt on'; o.style.padding='7px 9px';
+    o.innerHTML='<div class="box" style="width:18px;height:18px;font-size:12px">✓</div><div class="lab" style="font-size:12px">'+(i+1)+' · '+name.split(' ')[0]+'</div>';
+    o.addEventListener('click',function(){ picks[i]=!picks[i]; o.classList.toggle('on',picks[i]); });
+    optBox.appendChild(o);
+  });
+  $('#gr-grade').onclick=function(){
+    var text=input.value.trim();
+    var words=text?text.split(/\s+/).filter(Boolean).length:0;
+    var sentences=text?text.split(/[.!?]+/).filter(function(s){return s.trim().length;}).length:0;
+    var hasNum=/[\d$%]/.test(text);
+    var comps=picks.filter(Boolean).length;
+    var lenPass=(words>0&&words<100);
+    var numPass=!hasNum;
+    var rep=$('#gr-report'); rep.innerHTML='';
+    function row(state,ic,title,sub,val){
+      rep.innerHTML+='<div class="rcrow '+state+'"><div class="rcic">'+ic+'</div><div class="rctxt">'+title+'<b>'+sub+'</b></div><div class="rcval">'+val+'</div></div>';
+    }
+    row(words===0?'info':(lenPass?'pass':'fail'), words===0?'·':(lenPass?'✓':'✗'),'Length','Under 100 words keeps it concise',words+' words');
+    row(numPass?'pass':'fail', numPass?'✓':'✗','No numbers rule','Missions avoid amounts, ratios &amp; objectives',numPass?'clean':'found');
+    row(comps>=7?'pass':(comps>=4?'info':'fail'), comps>=7?'✓':'·','Components','Aim to cover all nine',comps+' / 9');
+    row('info','·','Conciseness','Typically one to three sentences',sentences+'');
+    var pct=Math.round(comps/9*60 + (lenPass?20:0) + (numPass?20:0));
+    var letter=pct>=90?'A':pct>=80?'B':pct>=70?'C':pct>=60?'D':'F';
+    $('#gr-grade-badge').innerHTML='<div class="g">'+letter+'</div><div class="gl">'+pct+'%</div>';
+    var sum=$('#gr-summary'), st,bd;
+    if(words===0){ st='Nothing to grade'; bd='Paste a mission statement, tick its components, then press Grade.'; }
+    else if(letter==='A'||letter==='B'){ st='Strong mission'; bd='Covers '+comps+'/9 components in '+words+' words'+(numPass?'':' — but remove the numbers')+'.'; }
+    else { st='Needs work'; bd=(!lenPass?'Trim toward under 100 words. ':'')+(!numPass?'Strip out numbers/ratios. ':'')+'Cover more of the nine components ('+comps+'/9).'; }
+    sum.innerHTML='<span class="v-title">'+st+'</span>'+bd;
+  };
+  $('#gr-grade').click();
+})();
+
+/* =========================================================
+   TOOL 09 — COMPANY MATCH
+   ========================================================= */
+(function(){
+  var qEl=$('#cm-q'); if(!qEl) return;
+  var Q=[
+    {s:'To fulfill dreams through the experiences of motorcycling, for all time.',a:'Harley-Davidson',o:['Harley-Davidson','Ford','Nike','Peloton']},
+    {s:'To be the premier purveyor of the finest coffee in the world, keeping our uncompromising principles as we grow.',a:'Starbucks',o:['Starbucks','Dunkin\u2019','Nespresso','Folgers']},
+    {s:'To fill the earth with the light and warmth of hospitality — every hotel, every guest.',a:'Hilton',o:['Hilton','Marriott','Airbnb','Disney']},
+    {s:'To enrich and delight the world through foods and brands that matter, today and tomorrow.',a:'Kellogg',o:['Kellogg','General Mills','Nestlé','Hershey']},
+    {s:'To be the world\u2019s most successful IT company, helping customers apply technology to solve problems.',a:'IBM',o:['IBM','Microsoft','Oracle','Intel']},
+    {s:'To be the best beverage business globally — brands synonymous with refreshment, fun &amp; flavor.',a:'Dr Pepper Snapple',o:['Dr Pepper Snapple','Coca-Cola','PepsiCo','Red Bull']},
+    {s:'We bring sweet moments of happiness to the world every day.',a:'Hershey',o:['Hershey','Mars','Lindt','Cadbury']},
+    {s:'To capture and share the world\u2019s moments.',a:'Instagram',o:['Instagram','Snapchat','TikTok','Pinterest']}
+  ];
+  var i=0,score=0,answered=false;
+  $('#cm-total').textContent=Q.length;
+  function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
+  function show(){
+    answered=false; var q=Q[i];
+    $('#cm-qnum').textContent=i+1; $('#cm-score').textContent=score;
+    qEl.innerHTML=q.s; $('#cm-feed').textContent=''; $('#cm-feed').className='feedline';
+    $('#cm-next').style.display='none'; $('#cm-restart').style.display='none';
+    var box=$('#cm-opts'); box.innerHTML='';
+    shuffle(q.o).forEach(function(name){
+      var b=document.createElement('button'); b.className='mc-opt'; b.textContent=name;
+      b.addEventListener('click',function(){
+        if(answered)return; answered=true;
+        $$('.mc-opt',box).forEach(function(x){ x.disabled=true; if(x.textContent===q.a) x.classList.add('correct'); });
+        var fe=$('#cm-feed');
+        if(name===q.a){ score++; $('#cm-score').textContent=score; fe.textContent='✓ Right — that\u2019s '+q.a+'.'; fe.className='feedline ok'; }
+        else { b.classList.add('wrong'); fe.textContent='✗ That was '+q.a+'.'; fe.className='feedline no'; }
+        if(i<Q.length-1) $('#cm-next').style.display='inline-block'; else finish();
+      });
+      box.appendChild(b);
+    });
+  }
+  function finish(){ $('#cm-restart').style.display='inline-block'; var fe=$('#cm-feed'); fe.innerHTML='Final score: <b>'+score+' / '+Q.length+'</b>'; fe.className='feedline ok'; }
+  $('#cm-next').onclick=function(){ i++; show(); };
+  $('#cm-restart').onclick=function(){ i=0;score=0; show(); };
+  show();
+})();
+
+/* =========================================================
+   TOOL 10 — SCSU MAKEOVER
+   ========================================================= */
+(function(){
+  var tabs=$$('[data-sc]'); if(!tabs.length) return;
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.remove('on');}); t.classList.add('on');
+      var which=t.getAttribute('data-sc');
+      $('#sc-vision').style.display=(which==='vision')?'block':'none';
+      $('#sc-mission').style.display=(which==='mission')?'block':'none';
+    });
+  });
+  var hl=$('#sc-hl'), mEl=$('#sc-new-mission');
+  if(hl){ hl.addEventListener('click',function(){
+    var on=mEl.classList.toggle('hl');
+    hl.textContent=on?'Hide the highlights':'Highlight the 9 components';
+  }); }
+})();
+
+})();
+</script>
+</body>
+</html>
